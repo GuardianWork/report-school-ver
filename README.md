@@ -16,17 +16,18 @@ main.typ              # File chạy chính — ghép bìa + phần đầu + các
 cover.typ             # Bìa báo cáo
 template.typ          # Cấu hình chung (font, trang, đánh số) + hàm tiện ích
 
-chapters/             # Các chương & phần của báo cáo
+chapters/             # Các chương & phần của báo cáo (thứ tự theo QĐ 922)
+  thesis-form.typ       # Phiếu giao đề cương TTTN (đã phê duyệt)
   acknowledgements.typ  # Lời cảm ơn
-  task-assignment.typ   # Phân công nhiệm vụ
-  abbreviations.typ     # Danh mục viết tắt
+  abbreviations.typ     # Danh mục các ký hiệu và chữ viết tắt
+  work-plan.typ         # Kế hoạch thực hiện công việc nhóm
   introduction.typ      # Mở đầu
   chapter-1.typ         # Chương 1: Tổng quan
   chapter-2.typ         # Chương 2: Phân tích và thiết kế hệ thống
   chapter-3.typ         # Chương 3: Xây dựng hệ thống
   chapter-4.typ         # Chương 4: Minh hoạ hoạt động của chương trình
-  conclusion.typ        # Kết luận
-  references.typ        # Tài liệu tham khảo
+  conclusion.typ        # Kết luận và kiến nghị
+  references.typ        # Danh mục tài liệu tham khảo
 
 images/               # Ảnh, chia theo chương
   chapter1/ chapter2/ chapter3/ chapter4/
@@ -34,6 +35,16 @@ images/               # Ảnh, chia theo chương
 tables/               # Bảng, chia theo chương
   chapter2/ chapter3/
 ```
+
+## Bố cục (theo QĐ 922/QĐ-HV)
+
+Bìa (giấy xanh nước biển) → Bìa đệm → Phiếu giao đề cương → **Mục lục** (bắt đầu
+đánh số i, ii, iii…) → Lời cảm ơn → Danh mục viết tắt → Danh mục các bảng → Danh
+mục các hình → Kế hoạch công việc nhóm → **Mở đầu** (bắt đầu đánh số 1, 2, 3…) →
+Chương 1…N → Kết luận và kiến nghị → Tài liệu tham khảo → Phụ lục (nếu có).
+
+- Đổi tên nhóm hiển thị ở footer: sửa `tennhom` trong `template.typ`.
+- Bìa ngoài in trên **giấy màu xanh nước biển**, không dùng bìa kiếng.
 
 ## Quy ước
 

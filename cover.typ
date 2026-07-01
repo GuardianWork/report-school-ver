@@ -2,6 +2,7 @@
 //  Bìa báo cáo (trang đầu)
 // ============================================================
 
+// Lưu ý: bìa ngoài in trên GIẤY MÀU XANH NƯỚC BIỂN, không dùng bìa kiếng (theo QĐ 922).
 #let cover() = {
   set page(numbering: none)
   set align(center)
@@ -39,9 +40,8 @@
       column-gutter: 0.5cm,
       row-gutter: 0.6em,
       text(weight: "bold")[Người hướng dẫn], [: ThS. NGUYỄN NGỌC DUY],
-      text(weight: "bold")[Sinh viên thực hiện], [: Sinh viên 1 – Lớp],
-      [], [Sinh viên 2 – Lớp],
-      [], [Sinh viên 3 – Lớp],
+      text(weight: "bold")[Sinh viên thực hiện], [: Nguyễn Thị Mỹ Duyên – N21DCCN115],
+      [], [Vũ Thị Thanh Thúy – N21DCCN186],
       text(weight: "bold")[Lớp], [: D21CQCNPM02-N],
       text(weight: "bold")[Hệ], [: Đại học chính quy],
     )

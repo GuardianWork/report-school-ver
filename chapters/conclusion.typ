@@ -2,6 +2,6 @@
 
 #pagebreak(weak: true)  // sang trang mới
 
-#frontheading[KẾT LUẬN]
+#bodyheading[KẾT LUẬN VÀ KIẾN NGHỊ]
 
 // Kết quả đạt được, hạn chế và hướng phát triển...

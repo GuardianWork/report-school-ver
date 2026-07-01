@@ -2,7 +2,7 @@
 
 #pagebreak(weak: true)  // sang trang mới
 
-#frontheading[MỞ ĐẦU]
+#bodyheading[MỞ ĐẦU]
 
 // Phần mở đầu — viết nội dung tại đây.
 *Lý do chọn đề tài:* ...

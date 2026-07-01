@@ -9,24 +9,25 @@
   tieude: "Báo cáo",
   body,
 ) = {
-  // ----- Cấu hình trang -----
+  // ----- Cấu hình trang (theo QĐ 922: A4, lề top/bottom/right 2cm, left 3cm, header/footer 1cm) -----
   set page(
     paper: "a4",
-    margin: (top: 2.5cm, bottom: 2.8cm, left: 3cm, right: 2cm),
+    margin: (top: 2cm, bottom: 2cm, left: 3cm, right: 2cm),
     numbering: "1",
     number-align: center,
-    header-ascent: 40%,
-    footer-descent: 25%,
+    header-ascent: 1cm,
+    footer-descent: 1cm,
   )
 
-  // ----- Cấu hình chữ -----
+  // ----- Cấu hình chữ (Times New Roman, size 13) -----
   set text(
     // "Times New Roman" nếu máy có; nếu không sẽ fallback sang Liberation Serif / Nimbus Roman (giống Times)
     font: ("Times New Roman", "Liberation Serif", "Nimbus Roman"),
     size: 13pt,
     lang: "vi",
   )
-  set par(justify: true, leading: 0.9em, first-line-indent: 1.25cm)
+  // Justified; line spacing ~1,1–1,2; spacing before/after đoạn ~3pt (tổng ~6pt)
+  set par(justify: true, leading: 0.65em, spacing: 6pt, first-line-indent: 1.25cm)
 
   // ----- Heading: đánh số 1.1.1 -----
   set heading(numbering: "1.1.1")
@@ -53,18 +54,38 @@
   show heading.where(level: 2): set text(size: 13pt, weight: "bold")
   show heading.where(level: 3): set text(size: 13pt, weight: "bold", style: "italic")
 
-  // ----- Hình & bảng: đánh số theo chương "Hình 2.1" -----
-  set figure(numbering: (..n) => context {
-    let chap = counter(heading).get().first()
-    numbering("1.1", chap, ..n.pos())
-  })
+  // ----- Hình & bảng: đánh số theo chương "Hình 2.1" / "Bảng 3.1" -----
+  set figure(numbering: (..n) =>
+    numbering("1.1", counter(heading).get().first(), ..n.pos())
+  )
   show figure.caption: set text(style: "italic")
   set figure.caption(separator: [: ])
   // Chú thích của bảng nằm phía trên
   show figure.where(kind: table): set figure.caption(position: top)
 
-  // Supplement tiếng Việt
-  set figure(kind: image, supplement: [Hình])
+  // Supplement tiếng Việt (đặt riêng theo loại để bảng không bị ghi "Hình")
+  show figure.where(kind: image): set figure(supplement: [Hình])
+  show figure.where(kind: table): set figure(supplement: [Bảng])
+
+  // ----- Mục lục: in đậm & in hoa tiêu đề chương/mục lớn (theo mẫu QĐ 922) -----
+  // Cấp 1 (chương, Mở đầu, Kết luận, TLTK): in hoa + in đậm; chương có thêm chữ "CHƯƠNG".
+  show outline.entry.where(level: 1): it => {
+    // Chỉ áp dụng cho mục lục các chương (heading), không áp cho danh mục hình/bảng
+    if it.element.func() != heading { return it }
+    set text(weight: "bold")
+    v(0.35em, weak: true)
+    if it.element.numbering != none {
+      it.indented([CHƯƠNG ] + it.prefix(), upper(it.inner()))
+    } else {
+      upper(it)
+    }
+  }
+  // Cấp 2 (1.1, 1.2…) trong mục lục: in đậm
+  show outline.entry.where(level: 2): it => {
+    if it.element.func() != heading { return it }
+    set text(weight: "bold")
+    it
+  }
 
   body
 }
@@ -73,54 +94,64 @@
 //  Header & Footer cho phần thân báo cáo
 // ============================================================
 
-// Thông tin sinh viên (sửa tại đây nếu cần)
-#let svinfo = [Sinh viên 1 - Lớp \ Sinh viên 2 - Lớp \ Sinh viên 3 - Lớp]
+// Tên nhóm hiển thị ở footer (theo QĐ 922: "Nhóm_Tên nhóm", ví dụ Nhóm_A01)
+#let tennhom = "Nhóm_C58"
 
-// Lấy tên chương hiện tại (heading cấp 1 có đánh số gần nhất tính đến trang này)
+// Lấy tên phần hiện tại cho header: chương có số → "Chương N: tên";
+// phần cấp 1 không đánh số nhưng có trong mục lục (Kết luận, TLTK) → tên phần.
 #let _chuong-hientai() = context {
   let trang = here().page()
   let dshead = query(heading.where(level: 1))
   let cur = none
   for h in dshead {
-    if h.numbering != none and h.location().page() <= trang {
+    // Chỉ xét các heading là "mốc phần" (chương đánh số hoặc phần outlined),
+    // bỏ qua các frontheading (outlined: false) như Mục lục, Lời cảm ơn…
+    if h.outlined and h.location().page() <= trang {
       cur = h
     }
   }
   if cur != none {
-    let so = counter(heading).at(cur.location()).first()
-    [Chương #so: #cur.body]
+    if cur.numbering != none {
+      let so = counter(heading).at(cur.location()).first()
+      [Chương #so: #cur.body]
+    } else {
+      cur.body
+    }
   }
 }
 
-// Header phần thân: trái = tên đồ án, phải = tên chương; có gạch dưới
+// Header phần thân (theo QĐ 922): trái = "Báo cáo TTTN Đại học", phải = "Chương và tên chương"
 #let body-header() = context {
-  // Không hiển thị header trên trang bắt đầu chương (giống bản gốc thì bỏ dòng if này)
   set text(size: 11pt, style: "italic")
   grid(
     columns: (1fr, 1fr),
-    align(left)[Đồ án tốt nghiệp Đại học],
+    align(left)[Báo cáo TTTN Đại học],
     align(right)[#_chuong-hientai()],
   )
   v(-0.5em)
   line(length: 100%, stroke: 0.5pt)
 }
 
-// Footer phần thân: trái = thông tin sinh viên, phải = số trang; có gạch trên
+// Footer phần thân (theo QĐ 922): trái = "Nhóm_Tên nhóm", phải = số trang
 #let body-footer() = context {
   set text(size: 10pt, style: "italic")
-  set par(leading: 0.4em)
   line(length: 100%, stroke: 0.5pt)
   v(0.2em)
   grid(
     columns: (1fr, auto),
-    align(left + top)[#svinfo],
-    align(right + bottom)[#counter(page).display("1")],
+    align(left + horizon)[#tennhom],
+    align(right + horizon)[#counter(page).display("1")],
   )
 }
 
-// ---- Heading không đánh số dùng cho phần đầu (Lời cảm ơn, Mục lục…) ----
+// ---- Heading không đánh số & KHÔNG hiện trong mục lục (Mục lục, Lời cảm ơn, Danh mục…) ----
 #let frontheading(title) = [
   #heading(numbering: none, outlined: false)[#title]
+]
+
+// ---- Heading không đánh số nhưng CÓ hiện trong mục lục (Mở đầu, Kết luận, Tài liệu tham khảo…) ----
+#let bodyheading(title) = [
+  #heading(numbering: none, outlined: true)[#title]
 ]
 
 // ---- Tiện ích chèn hình (từ file ảnh thật) ----

@@ -2,6 +2,7 @@
 //  FILE CHẠY CHÍNH
 //  Biên dịch:  typst compile main.typ
 //  Xem trực tiếp: typst watch main.typ
+//  Bố cục theo QĐ 922/QĐ-HV (Phụ lục: Hình thức, quy cách trình bày quyển TTTN)
 // ============================================================
 
 #import "template.typ": *
@@ -10,35 +11,48 @@
 // ---- Áp dụng cấu hình toàn tài liệu ----
 #show: baocao.with(tieude: "Đồ án tốt nghiệp")
 
-// ---- Bìa ----
-#cover()
+// ============ 1. BÌA + 2. BÌA ĐỆM ============
+// Bìa ngoài in trên giấy màu xanh nước biển (không dùng bìa kiếng).
+// Bìa đệm: nội dung như bìa, in trên giấy trắng, đặt ngay sau bìa.
+#cover() // Bìa
+#cover() // Bìa đệm
 
-// ============ PHẦN ĐẦU (đánh số La Mã) ============
+// ============ 3. PHIẾU GIAO ĐỀ CƯƠNG TTTN (đã phê duyệt) ============
+// Các trang bìa + phiếu giao đề cương KHÔNG đánh số trang.
+#set page(numbering: none)
+#include "chapters/thesis-form.typ"
+
+// ============ PHẦN ĐẦU — đánh số La Mã (i, ii, iii…) ============
+// Bắt đầu đánh số từ MỤC LỤC đến KẾ HOẠCH THỰC HIỆN CÔNG VIỆC NHÓM.
 #set page(numbering: "i")
 #counter(page).update(1)
 
-#include "chapters/acknowledgements.typ"
-#include "chapters/task-assignment.typ"
-
-// Mục lục
-#pagebreak(weak: true)
+// 4. Mục lục
 #frontheading[MỤC LỤC]
 #outline(title: none, indent: auto)
 
-// Danh mục hình
-#pagebreak(weak: true)
-#frontheading[DANH MỤC HÌNH]
-#outline(title: none, target: figure.where(kind: image))
+// 5. Lời cảm ơn
+#include "chapters/acknowledgements.typ"
 
-// Danh mục bảng
-#pagebreak(weak: true)
-#frontheading[DANH MỤC BẢNG]
-#outline(title: none, target: figure.where(kind: table))
-
+// 6. Danh mục các ký hiệu và chữ viết tắt
 #include "chapters/abbreviations.typ"
 
-// ============ PHẦN THÂN (đánh số Ả Rập) ============
-// Có header (tên đồ án | tên chương) và footer (sinh viên | số trang)
+// 7. Danh mục các bảng
+#pagebreak(weak: true)
+#frontheading[DANH MỤC CÁC BẢNG]
+#outline(title: none, target: figure.where(kind: table))
+
+// 8. Danh mục các hình
+#pagebreak(weak: true)
+#frontheading[DANH MỤC CÁC HÌNH]
+#outline(title: none, target: figure.where(kind: image))
+
+// 9. Kế hoạch thực hiện công việc nhóm
+#include "chapters/work-plan.typ"
+
+// ============ PHẦN THÂN — đánh số Ả Rập (1, 2, 3…) ============
+// Bắt đầu đánh số từ MỞ ĐẦU đến PHỤ LỤC.
+// Có header (Báo cáo TTTN Đại học | tên chương) và footer (Nhóm_Tên nhóm | số trang).
 #set page(
   numbering: "1",
   header: body-header(),
@@ -46,10 +60,20 @@
 )
 #counter(page).update(1)
 
+// 10. Mở đầu
 #include "chapters/introduction.typ"
+
+// 11…N. Các chương
 #include "chapters/chapter-1.typ"
 #include "chapters/chapter-2.typ"
 #include "chapters/chapter-3.typ"
 #include "chapters/chapter-4.typ"
+
+// Kết luận và kiến nghị
 #include "chapters/conclusion.typ"
+
+// Tài liệu tham khảo
 #include "chapters/references.typ"
+
+// Phụ lục (nếu có) — bỏ chú thích dòng dưới khi cần dùng
+// #include "chapters/appendix.typ"
