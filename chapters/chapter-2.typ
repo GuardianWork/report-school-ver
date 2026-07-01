@@ -27,10 +27,10 @@
 #include "../tables/chapter2/table-2-1-register.typ"
 
 === Sơ đồ ca sử dụng
-#hinhph([Sơ đồ ca sử dụng tổng quát])
+#fig-placeholder([Sơ đồ ca sử dụng tổng quát])
 
 == Sơ đồ tuần tự
-#hinhph([Sơ đồ tuần tự đăng nhập])
+#fig-placeholder([Sơ đồ tuần tự đăng nhập])
 
 == Sơ đồ lớp
-#hinhph([Sơ đồ lớp biểu diễn các quan hệ])
+#fig-placeholder([Sơ đồ lớp biểu diễn các quan hệ])

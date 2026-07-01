@@ -1,12 +1,12 @@
 // ============================================================
 //  Template / cấu hình chung cho báo cáo đồ án tốt nghiệp
 //  - Cấu hình font, trang, heading, đánh số hình & bảng
-//  - Các hàm tiện ích: front-heading, hinh(), bang()
+//  - Các hàm tiện ích: front-heading, fig-image(), fig-table()
 // ============================================================
 
 // ---- Hàm khởi tạo cấu hình toàn tài liệu ----
-#let baocao(
-  tieude: "Báo cáo",
+#let report(
+  title: "Báo cáo",
   body,
 ) = {
   // ----- Cấu hình trang (theo QĐ 922: A4, lề top/bottom/right 2cm, left 3cm, header/footer 1cm) -----
@@ -70,6 +70,10 @@
   // ----- Mục lục: in đậm & in hoa tiêu đề chương/mục lớn (theo mẫu QĐ 922) -----
   // Cấp 1 (chương, Mở đầu, Kết luận, TLTK): in hoa + in đậm; chương có thêm chữ "CHƯƠNG".
   show outline.entry.where(level: 1): it => {
+    // Danh mục hình/bảng: viết HOA nhãn "HÌNH 2.1" / "BẢNG 3.1" theo mẫu QĐ 922
+    if it.element.func() == figure {
+      return it.indented(upper(it.prefix()), it.inner())
+    }
     // Chỉ áp dụng cho mục lục các chương (heading), không áp cho danh mục hình/bảng
     if it.element.func() != heading { return it }
     set text(weight: "bold")
@@ -95,25 +99,25 @@
 // ============================================================
 
 // Tên nhóm hiển thị ở footer (theo QĐ 922: "Nhóm_Tên nhóm", ví dụ Nhóm_A01)
-#let tennhom = "Nhóm_C58"
+#let group-name = "Nhóm_C58"
 
 // Lấy tên phần hiện tại cho header: chương có số → "Chương N: tên";
 // phần cấp 1 không đánh số nhưng có trong mục lục (Kết luận, TLTK) → tên phần.
-#let _chuong-hientai() = context {
-  let trang = here().page()
-  let dshead = query(heading.where(level: 1))
+#let _current-heading() = context {
+  let cur-page = here().page()
+  let headings = query(heading.where(level: 1))
   let cur = none
-  for h in dshead {
+  for h in headings {
     // Chỉ xét các heading là "mốc phần" (chương đánh số hoặc phần outlined),
     // bỏ qua các frontheading (outlined: false) như Mục lục, Lời cảm ơn…
-    if h.outlined and h.location().page() <= trang {
+    if h.outlined and h.location().page() <= cur-page {
       cur = h
     }
   }
   if cur != none {
     if cur.numbering != none {
-      let so = counter(heading).at(cur.location()).first()
-      [Chương #so: #cur.body]
+      let num = counter(heading).at(cur.location()).first()
+      [Chương #num: #cur.body]
     } else {
       cur.body
     }
@@ -126,7 +130,7 @@
   grid(
     columns: (1fr, 1fr),
     align(left)[Báo cáo TTTN Đại học],
-    align(right)[#_chuong-hientai()],
+    align(right)[#_current-heading()],
   )
   v(-0.5em)
   line(length: 100%, stroke: 0.5pt)
@@ -139,7 +143,7 @@
   v(0.2em)
   grid(
     columns: (1fr, auto),
-    align(left + horizon)[#tennhom],
+    align(left + horizon)[#group-name],
     align(right + horizon)[#counter(page).display("1")],
   )
 }
@@ -155,14 +159,14 @@
 ]
 
 // ---- Tiện ích chèn hình (từ file ảnh thật) ----
-#let hinh(path, caption, width: 80%) = figure(
+#let fig-image(path, caption, width: 80%) = figure(
   image(path, width: width),
   caption: caption,
 )
 
 // ---- Placeholder hình: dùng khi chưa có file ảnh ----
-//      Thay bằng hinh("../images/chapterX/ten.png", [...]) khi có ảnh.
-#let hinhph(caption, height: 4cm) = figure(
+//      Thay bằng fig-image("../images/chapterX/ten.png", [...]) khi có ảnh.
+#let fig-placeholder(caption, height: 4cm) = figure(
   rect(
     width: 80%, height: height, stroke: 0.5pt + gray, fill: luma(245),
     inset: 8pt,
@@ -171,7 +175,7 @@
 )
 
 // ---- Tiện ích chèn bảng (caption phía trên) ----
-#let bang(caption, ..cells) = figure(
+#let fig-table(caption, ..cells) = figure(
   table(..cells),
   caption: caption,
   kind: table,

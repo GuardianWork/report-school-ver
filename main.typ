@@ -9,7 +9,7 @@
 #import "cover.typ": cover
 
 // ---- Áp dụng cấu hình toàn tài liệu ----
-#show: baocao.with(tieude: "Đồ án tốt nghiệp")
+#show: report.with(title: "Đồ án tốt nghiệp")
 
 // ============ 1. BÌA + 2. BÌA ĐỆM ============
 // Bìa ngoài in trên giấy màu xanh nước biển (không dùng bìa kiếng).
@@ -34,18 +34,15 @@
 // 5. Lời cảm ơn
 #include "chapters/acknowledgements.typ"
 
-// 6. Danh mục các ký hiệu và chữ viết tắt
-#include "chapters/abbreviations.typ"
-
-// 7. Danh mục các bảng
+// 6. Danh mục các bảng, sơ đồ, hình (gộp chung — theo mẫu QĐ 922, xếp sau Mục lục)
+//    Bảng liệt kê trước, rồi đến hình/sơ đồ.
 #pagebreak(weak: true)
-#frontheading[DANH MỤC CÁC BẢNG]
+#frontheading[DANH MỤC CÁC BẢNG, SƠ ĐỒ, HÌNH]
 #outline(title: none, target: figure.where(kind: table))
-
-// 8. Danh mục các hình
-#pagebreak(weak: true)
-#frontheading[DANH MỤC CÁC HÌNH]
 #outline(title: none, target: figure.where(kind: image))
+
+// 7. Kí hiệu các cụm từ viết tắt (xếp SAU Danh mục bảng, sơ đồ, hình — theo mẫu QĐ 922)
+#include "chapters/abbreviations.typ"
 
 // 9. Kế hoạch thực hiện công việc nhóm
 #include "chapters/work-plan.typ"

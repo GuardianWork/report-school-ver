@@ -25,7 +25,7 @@
 == Giao diện
 
 === USER
-#hinhph([Trang chủ])
+#fig-placeholder([Trang chủ])
 
 === ADMIN
-#hinhph([Trang Dashboard quản lý])
+#fig-placeholder([Trang Dashboard quản lý])

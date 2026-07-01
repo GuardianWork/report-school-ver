@@ -8,11 +8,11 @@
 
 === Xác định thực thể
 === Sơ đồ ERD
-#hinhph([Sơ đồ ERD])
+#fig-placeholder([Sơ đồ ERD])
 
 === Mô hình quan hệ dữ liệu từ ERD
 === Diagram
-#hinhph([Diagram của sản phẩm và khuyến mãi])
+#fig-placeholder([Diagram của sản phẩm và khuyến mãi])
 
 === Từ điển dữ liệu
 // Ví dụ một bảng từ điển dữ liệu (xem thêm tables/chapter3/):

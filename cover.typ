@@ -4,7 +4,11 @@
 
 // Lưu ý: bìa ngoài in trên GIẤY MÀU XANH NƯỚC BIỂN, không dùng bìa kiếng (theo QĐ 922).
 #let cover() = {
-  set page(numbering: none)
+  set page(
+    numbering: none,
+    // Khung viền bao quanh trang bìa (theo mẫu QĐ 922), cách mép giấy ~1,25cm
+    background: pad(1.25cm, rect(width: 100%, height: 100%, stroke: 0.75pt)),
+  )
   set align(center)
   set par(first-line-indent: 0pt, justify: false)
 
@@ -17,8 +21,8 @@
 
   v(1cm)
   // Logo (đặt file vào images/logo.png nếu có)
-  // image("images/logo.png", width: 3cm)
-  rect(width: 3cm, height: 3cm, stroke: 0.5pt)[#align(center + horizon)[LOGO]]
+  image("images/logo_ptit.png", width: 3cm)
+  // rect(width: 3cm, height: 3cm, stroke: 0.5pt)[#align(center + horizon)[LOGO]]
 
   v(1cm)
   text(size: 30pt, weight: "bold")[ĐỒ ÁN]

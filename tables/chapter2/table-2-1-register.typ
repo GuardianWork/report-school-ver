@@ -1,6 +1,6 @@
 #import "../../template.typ": *
 
-#bang(
+#fig-table(
   [Bảng chi tiết ca sử dụng Đăng ký],
   columns: (auto, 1fr),
   align: (left + horizon, left),

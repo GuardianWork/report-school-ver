@@ -28,4 +28,4 @@
 // MySQL, PostgreSQL, Java Spring Boot, Vue.js + TypeScript, Python...
 
 // Ví dụ chèn hình (thay placeholder bằng file thật trong images/chapter1/):
-#hinhph([Luồng hoạt động của Spring Boot])
+#fig-placeholder([Luồng hoạt động của Spring Boot])

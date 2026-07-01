@@ -1,6 +1,6 @@
 #import "../../template.typ": *
 
-#bang(
+#fig-table(
   [Bảng Role],
   columns: (auto, auto, auto, 1fr),
   align: (left, left, left, left),
