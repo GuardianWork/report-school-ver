@@ -55,9 +55,7 @@
   show heading.where(level: 3): set text(size: 13pt, weight: "bold", style: "italic")
 
   // ----- Hình & bảng: đánh số theo chương "Hình 2.1" / "Bảng 3.1" -----
-  set figure(numbering: (..n) =>
-    numbering("1.1", counter(heading).get().first(), ..n.pos())
-  )
+  set figure(numbering: (..n) => numbering("1.1", counter(heading).get().first(), ..n.pos()))
   show figure.caption: set text(style: "italic")
   set figure.caption(separator: [: ])
   // Chú thích của bảng nằm phía trên
@@ -129,8 +127,7 @@
   set text(size: 11pt, style: "italic")
   grid(
     columns: (1fr, 1fr),
-    align(left)[Báo cáo TTTN Đại học],
-    align(right)[#_current-heading()],
+    align(left)[Báo cáo TTTN Đại học], align(right)[#_current-heading()],
   )
   v(-0.5em)
   line(length: 100%, stroke: 0.5pt)
@@ -143,8 +140,7 @@
   v(0.2em)
   grid(
     columns: (1fr, auto),
-    align(left + horizon)[#group-name],
-    align(right + horizon)[#counter(page).display("1")],
+    align(left + horizon)[#group-name], align(right + horizon)[#counter(page).display("1")],
   )
 }
 
@@ -168,7 +164,10 @@
 //      Thay bằng fig-image("../images/chapterX/ten.png", [...]) khi có ảnh.
 #let fig-placeholder(caption, height: 4cm) = figure(
   rect(
-    width: 80%, height: height, stroke: 0.5pt + gray, fill: luma(245),
+    width: 80%,
+    height: height,
+    stroke: 0.5pt + gray,
+    fill: luma(245),
     inset: 8pt,
   )[#align(center + horizon)[#text(fill: gray)[\[ Ảnh: #caption \]]]],
   caption: caption,

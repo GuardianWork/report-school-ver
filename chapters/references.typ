@@ -1,5 +1,5 @@
 #import "../template.typ": *
-
+// @source ../main.typ
 #pagebreak(weak: true)  // sang trang mới
 
 #bodyheading[DANH MỤC TÀI LIỆU THAM KHẢO]

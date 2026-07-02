@@ -1,5 +1,5 @@
 #import "../template.typ": *
-
+// @source ../main.typ
 #pagebreak(weak: true)  // sang trang mới
 
 = Minh hoạ hoạt động của chương trình

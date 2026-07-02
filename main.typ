@@ -9,7 +9,7 @@
 #import "cover.typ": cover
 
 // ---- Áp dụng cấu hình toàn tài liệu ----
-#show: report.with(title: "Đồ án tốt nghiệp")
+#show: report.with(title: "THỰC TẬP TỐT NGHIỆP")
 
 // ============ 1. BÌA + 2. BÌA ĐỆM ============
 // Bìa ngoài in trên giấy màu xanh nước biển (không dùng bìa kiếng).

@@ -1,11 +1,10 @@
 #import "../template.typ": *
-
+// @source ../main.typ
 #pagebreak(weak: true)  // sang trang mới
 
 #frontheading[LỜI CẢM ƠN]
 
-Trước tiên, nhóm em xin gửi lời cảm ơn chân thành và sâu sắc đến Thầy Nguyễn
-Ngọc Duy – giảng viên Khoa Công nghệ Thông tin, người đã trực tiếp hướng dẫn,
+Trước tiên, nhóm em xin gửi lời cảm ơn chân thành và sâu sắc đến Thầy Lê Hà Thành – giảng viên Khoa Công nghệ Thông tin, người đã trực tiếp hướng dẫn,
 định hướng và hỗ trợ nhóm em trong suốt quá trình thực hiện đồ án tốt nghiệp.
 
 Nhóm em cũng xin cảm ơn Quý Thầy Cô trong Khoa Công nghệ Thông tin đã trang

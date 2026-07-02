@@ -1,3 +1,4 @@
+// @source ../main.typ
 // ============================================================
 //  Bìa báo cáo (trang đầu)
 // ============================================================
@@ -27,32 +28,32 @@
   v(1cm)
   text(size: 30pt, weight: "bold")[ĐỒ ÁN]
   v(0.3cm)
-  text(size: 26pt, weight: "bold")[TỐT NGHIỆP ĐẠI HỌC]
+  text(size: 26pt, weight: "bold")[THỰC TẬP TỐT NGHIỆP]
 
   v(1cm)
   text(size: 15pt, weight: "bold")[
-    Đề tài: "Xây dựng website thương mại điện tử cho giày
-    thể thao tích hợp trí tuệ nhân tạo trong khuyến nghị sản phẩm"
+    Đề tài: "Ứng dụng Trí tuệ Nhân tạo hỗ trợ nhận diện rủi ro pháp lý và tra cứu căn cứ pháp luật lao động trên nền tảng kết nối việc làm."
   ]
 
   v(1.5cm)
   set align(left)
-  pad(left: 4cm)[
+  pad(left: 3.5cm)[
     #set par(first-line-indent: 0pt)
     #grid(
       columns: (auto, 1fr),
       column-gutter: 0.5cm,
-      row-gutter: 0.6em,
-      text(weight: "bold")[Người hướng dẫn], [: ThS. NGUYỄN NGỌC DUY],
-      text(weight: "bold")[Sinh viên thực hiện], [: Nguyễn Thị Mỹ Duyên – N21DCCN115],
-      [], [Vũ Thị Thanh Thúy – N21DCCN186],
-      text(weight: "bold")[Lớp], [: D21CQCNPM02-N],
+      row-gutter: 0.5em,
+      text(weight: "bold")[Người hướng dẫn], [: ThS. Lê Hà Thanh],
+      text(weight: "bold")[Sinh viên thực hiện], [: Huỳnh Minh Thịnh – N22DCCN082],
+      [], [Nguyễn Phước Tiến - N22DCCN085],
+      [], [Trương Thị Tường Vy - N22DCCN099],
+      text(weight: "bold")[Lớp], [: D22CQCNPM01-N],
       text(weight: "bold")[Hệ], [: Đại học chính quy],
     )
   ]
 
   v(1fr)
   set align(center)
-  text(size: 14pt, weight: "bold")[TP. HỒ CHÍ MINH, NĂM 2025]
+  text(size: 14pt, weight: "bold")[TP. HỒ CHÍ MINH, NĂM 2026]
   v(0.5cm)
 }
