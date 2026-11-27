@@ -27,7 +27,7 @@
     lang: "vi",
   )
   // Justified; line spacing ~1,1–1,2; spacing before/after đoạn ~3pt (tổng ~6pt)
-  set par(justify: true, leading: 0.65em, spacing: 6pt, first-line-indent: 1.25cm)
+  set par(justify: true, leading: 0.65em, spacing: 6pt, first-line-indent: 0cm)
 
   // ----- Heading: đánh số 1.1.1 -----
   set heading(numbering: "1.1.1")
@@ -97,7 +97,7 @@
 // ============================================================
 
 // Tên nhóm hiển thị ở footer (theo QĐ 922: "Nhóm_Tên nhóm", ví dụ Nhóm_A01)
-#let group-name = "Nhóm_C58"
+#let group-name = "Nhóm_C17"
 
 // Lấy tên phần hiện tại cho header: chương có số → "Chương N: tên";
 // phần cấp 1 không đánh số nhưng có trong mục lục (Kết luận, TLTK) → tên phần.
@@ -127,7 +127,7 @@
   set text(size: 11pt, style: "italic")
   grid(
     columns: (1fr, 1fr),
-    align(left)[Báo cáo TTTN Đại học], align(right)[#_current-heading()],
+    align(left)[Báo cáo TN], align(right)[#_current-heading()],
   )
   v(-0.5em)
   line(length: 100%, stroke: 0.5pt)
@@ -171,6 +171,7 @@
     inset: 8pt,
   )[#align(center + horizon)[#text(fill: gray)[\[ Ảnh: #caption \]]]],
   caption: caption,
+  kind: image,
 )
 
 // ---- Tiện ích chèn bảng (caption phía trên) ----

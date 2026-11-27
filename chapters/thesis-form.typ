@@ -1,12 +1,5 @@
 #import "../template.typ": *
 // @source ../main.typ
-// ============================================================
-//  PHIẾU GIAO ĐỀ CƯƠNG THỰC TẬP TỐT NGHIỆP (ĐÃ ĐƯỢC PHÊ DUYỆT)
-//  - Theo QĐ 922: đặt sau Bìa đệm, TRƯỚC Mục lục, KHÔNG đánh số trang.
-//  - Đây là biểu mẫu do giảng viên hướng dẫn giao và ký duyệt.
-//    Khi nộp quyển, thay trang này bằng bản scan phiếu đã có chữ ký,
-//    ví dụ:  #image("../images/phieu-giao-de-cuong.png", width: 100%)
-// ============================================================
 
 #pagebreak(weak: true)
 
@@ -40,7 +33,7 @@
 
 #v(1cm)
 *Nội dung đề cương:*
-#v(3cm)  // chừa chỗ cho nội dung / bản scan
+#v(3cm)  
 
 #v(1fr)
 #grid(

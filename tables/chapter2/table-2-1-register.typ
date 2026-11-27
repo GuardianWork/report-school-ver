@@ -17,3 +17,13 @@
   ],
   [*Luồng thay thế*], [5a. Nếu username đã được đăng ký thì báo lỗi],
 )
+#fig-table(
+  [Bảng chi tiết ca sử dụng Đăng ký],
+  columns: (auto, auto, auto, 1fr),
+  align: (left, left, left, left),
+  table.header([*Tên cột*], [*Kiểu dữ liệu*], [*Ràng buộc*], [*Mô tả*]),
+  [id], [BIGINT], [PK], [Khóa chính],
+  [name], [VARCHAR], [UK], [Tên vai trò],
+  [description], [VARCHAR], [], [Mô tả vai trò],
+  // … bổ sung các cột còn lại
+)
