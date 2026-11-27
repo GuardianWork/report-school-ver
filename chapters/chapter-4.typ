@@ -10,39 +10,122 @@ Hệ thống được phát triển trên máy trạm cá nhân và triển khai
   table(
     columns: (1.1fr, 1.4fr, 1.7fr),
     inset: (x: 8pt, y: 7pt),
-    align: (left, left, left),
-    stroke: none,
-    
-    table.hline(stroke: 1.2pt + black),
+
+    // Center header row (y == 0), left-align content cells
+    align: (x, y) => if y == 0 { center + horizon } else { left + horizon },
+
     table.header(
       [*Thành phần*],
       [*Môi trường phát triển*],
-      [*Môi trường triển khai*],
+      [*Môi trường triển khai*], 
     ),
-    table.hline(stroke: 0.7pt + black),
 
     [Nền tảng / Hệ điều hành],
-    [Ubuntu 22.04 LTS],
-    [Linux Container (Render Managed Runtime)],
+    [Arch-based, nhân Linux 7.1.3-zen1],
+    [Docker container trên Render (base image eclipse-temurin:25-jre)],
 
     [Tài nguyên tính toán],
-    [Intel Core(TM) i5-1240P, 16 GB RAM],
-    [Render Web Service (512 MB – 2 GB RAM, Shared/Dedicated CPU)],
+    [Intel Core i5-1240P, 16 GB RAM],
+    [Render Web Service (512 MB RAM, Shared 0.1 CPU)\
+     Render Postgres (1GB Storage)],
 
     [Khu vực máy chủ (Region)],
     [Localhost],
-    [Oregon],
+    [Oregon (US West)],
 
     [Mạng & Bảo mật],
     [HTTP (`localhost:8080`)],
-    [Tên miền con `.onrender.com` tích hợp chứng chỉ TLS/SSL tự động do Render cấp],
-    table.hline(stroke: 1.2pt + black),
+    [Tên miền con `.onrender.com` tích hợp chứng chỉ TLS/SSL tự động],
   ),
-  caption: [So sánh cấu hình môi trường phát triển và môi trường triển khai hệ thống],
-) <tab:moi-truong-trien-khai>
+  caption: [So sánh cấu hình môi trường phát triển và môi trường triển khai hệ thống]
+)
 
+Các công nghệ áp dụng trong qúa trình phát triển, cũng như triển khai hệ thống lên Render thông qua luồng CI/CD được trình bày trong bảng sau:
+#figure(
+  {
+    // Bảng dùng chữ canh trái, không giãn khoảng trắng giữa các từ
+    set par(justify: false)
+    table(
+    columns: (1.1fr, 1.3fr, 0.9fr, 1.9fr),
+    inset: (x: 8pt, y: 7pt),
 
-== Kiến trúc triển khai hệ thống 
+    // Center header row (y == 0) and Version column (x == 2), left-align other cells
+    align: (x, y) => if y == 0 or x == 2 { center + horizon } else { left + horizon },
+
+    table.header(
+      [*Phân loại*],
+      [*Công nghệ / Công cụ*],
+      [*Phiên bản*],
+      [*Vai trò trong hệ thống*],
+    ),
+
+    [Backend],
+    [Java / Spring Boot],
+    [`JDK 25` / `v4.1.1`],
+    [Xây dựng RESTful API và xử lý nghiệp vụ],
+
+    [Backend build],
+    [Apache Maven],
+    [`v3.9.16`],
+    [Biên dịch và đóng gói ứng dụng (Maven Wrapper)],
+
+    [Frontend],
+    [ReactJS / TypeScript],
+    [`v19.3.0` / `v5.9.3`],
+    [Xây dựng giao diện người dùng (SPA/SSR) với TanStack Start, Vite 8.3 và TailwindCSS 4.3],
+
+    [Cơ sở dữ liệu],
+    [PostgreSQL],
+    [`v18`],
+    [Lưu trữ dữ liệu quan hệ; Flyway quản lý migration],
+
+    [Containerization],
+    [Docker & Docker Compose],
+    [`v29.6.1` / `v5.3.1`],
+    [Đóng gói backend và chạy PostgreSQL cho môi trường phát triển],
+
+    [Web Server],
+    [Node.js / Nitro],
+    [`v24` / `v22`],
+    [SSR và phục vụ frontend trên Render (Nitro node-server); TLS do Render quản lý],
+
+    [Quản lý mã nguồn],
+    [Git / GitHub],
+    [--],
+    [Quản lý phiên bản và tích hợp quy trình CI/CD],
+    )
+  },
+  caption: [Công cụ và công nghệ sử dụng trong hệ thống],
+)
+
+== Kiến trúc triển khai hệ thống
+
+#figure(
+  image("../images/diagrams/deployment-diagram.png", width: 100%),
+  caption: [
+      Kiến trúc triển khai hệ thống trên nền tảng Render
+  ]
+) <deployment-diagram>
+Bao gồm các thành phần chính:
+
++ *Phía người dùng (client)*
+  - Candidate / Recruiter Workstation: ứng viên và nhà tuyển dụng truy cập hệ thống qua trình duyệt web.
+  - Staff Workstation: nhân viên nội bộ truy cập qua trình duyệt, sử dụng giao diện riêng.
+
++ *Trên Render (Oregon)*
+  - GuardWork Public Web (Node 22, Nitro): giao diện dành cho ứng viên và nhà tuyển dụng, chạy từ artifact .output/server/index.mjs.
+  - GuardWork Staff Web (Node 22, Nitro): giao diện dành cho nhân viên, chạy từ .output-staff/server/index.mjs.
+  - GuardWork Backend API (Docker, Spring Boot 4.1.1): xử lý toàn bộ nghiệp vụ, đóng gói thành app.jar.
+  - PostgreSQL Server (phiên bản 18): lưu trữ dữ liệu chính (backend_db).
+
++ *Private host (tự quản lý)*
+  - GuardWork AI adapter (Python, ThreadingHTTPServer, cổng 8011): cung cấp hai endpoint POST /analyze và POST /chat, gồm các module ai/jd_adapter.py và ai/legal_chat.py.
+  - Neo4j: cơ sở dữ liệu đồ thị với index legal_chunk_text, chứa kho dữ liệu Bộ luật Lao động 2019.
+
++ *Dịch vụ bên ngoài (SaaS)*
+  - Cloudinary: lưu trữ và phân phối CV, media.
+  - Resend: gửi email giao dịch.
+  - LLM provider APIs: Google Gemini, NVIDIA NIM, DeepSeek.
 
 == Giao diện ứng dụng
 === Giao diện người dùng
