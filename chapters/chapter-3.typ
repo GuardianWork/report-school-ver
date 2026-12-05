@@ -1262,26 +1262,28 @@ Hệ thống chỉ theo dõi tiến trình và kết quả; việc hẹn phỏng
 
 === Thiết kế hành vi và tương tác
 ==== Sơ đồ tuần tự
-===== Sơ đồ tuần tự cho use case "Phê duyệt hồ sơ xác minh công ty"
-#figure(
-  image("../images/diagrams/sequence/admin-phe-duyet-cty.png", width: 100%),
-   caption: [
-    Biểu đồ tuần tự Phê duyệt hồ sơ xác minh công ty
-  ],
-)<admin_phe_duyet_cty>
-===== Sơ đồ tuần tự cho use case "Từ chối hồ sơ xác minh công ty"
-#figure(
-  image("../images/diagrams/sequence/admin-tu-choi-cty.png", width: 100%),
-  caption: [ 
-    Biểu đồ tuần tự Từ chối hồ sơ xác minh công ty
-  ],
-)<admin_tu_choi_cty>
+#block(breakable: false)[
+  ===== Sơ đồ tuần tự cho use case "Phê duyệt hồ sơ xác minh công ty"
+  #figure(
+    image("../images/diagrams/sequence/admin-phe-duyet-cty.png", width: 100%),
+    caption: [Biểu đồ tuần tự Phê duyệt hồ sơ xác minh công ty],
+  )<admin_phe_duyet_cty>
+]
+#block(breakable: false)[
+  ===== Sơ đồ tuần tự cho use case "Từ chối hồ sơ xác minh công ty"
+  #figure(
+    image("../images/diagrams/sequence/admin-tu-choi-cty.png", width: 100%),
+    caption: [Biểu đồ tuần tự Từ chối hồ sơ xác minh công ty],
+  )<admin_tu_choi_cty>
+]
 
-// ===== Biểu đồ tuần tự cho use case "Gửi duyệt tin tuyển dụng"
-// #figure(
-//    image("../images/diagrams/sequence/recruiter-job-publishing.png", width: 100%),
-//   caption: [Biểu đồ tuần tự gửi duyệt tin tuyển dụng],
-// )<recruiter_job_publishing>
+#block(breakable: false)[
+  ===== Sơ đồ tuần tự cho use case "Gửi tin tuyển dụng để kiểm duyệt"
+  #figure(
+    image("../images/diagrams/sequence/recruiter-job-publishing.png", width: 100%),
+    caption: [Biểu đồ tuần tự Gửi tin tuyển dụng để kiểm duyệt],
+  )<recruiter_job_publishing>
+]
 
 // ===== Biểu đồ tuần tự cho use case "Phê duyệt hoặc từ chối tin tuyển dụng"
 // #figure(
@@ -1289,28 +1291,50 @@ Hệ thống chỉ theo dõi tiến trình và kết quả; việc hẹn phỏng
 //   caption: [Biểu đồ tuần tự phê duyệt hoặc từ chối tin tuyển dụng],
 // )<recruiter_job_moderation>
 
-===== Sơ đồ tuần tự cho use case "Cập nhật hồ sơ cá nhân"
+#block(breakable: false)[
+  ===== Sơ đồ tuần tự cho use case "Cập nhật hồ sơ cá nhân"
+  #figure(
+    image("../images/diagrams/sequence/candidate_profile_update.png", width: 100%),
+    caption: [Biểu đồ tuần tự Cập nhật hồ sơ cá nhân],
+  )<can_profile_update>
+]
 
-#figure(
-   
-  image("../images/diagrams/sequence/candidate_profile_update.png"),
-  caption: [ 
-    Biếu đồ tuần tự Cập nhật hồ sơ cá nhân
-  ],
-  
-)<can_profile_update>
-===== Sơ đồ tuần tự cho use case "Tải lên hồ sơ xin việc"
+#block(breakable: false)[
+  ===== Sơ đồ tuần tự cho use case "Tải lên hồ sơ xin việc"
+  #figure(
+    image("../images/diagrams/sequence/candidate_cv_upload.png", width: 100%),
+    caption: [Biểu đồ tuần tự Tải lên hồ sơ xin việc],
+  )<can_cv_upload>
+]
 
+#block(breakable: false)[
+  ===== Sơ đồ tuần tự cho use case "Điền thông tin ứng tuyển"
+  #figure(
+    image("../images/diagrams/sequence/candidate_application_submit.png", width: 100%),
+    caption: [Biểu đồ tuần tự Nộp hồ sơ ứng tuyển],
+  )<can_application_submit>
+]
 
-#figure( 
-
-  image("../images/diagrams/sequence/candidate_cv_upload.png"),
-  caption: [
-    Biểu đồ tuần tự Tải lên hồ sơ xin việc
-  ]
-)<can_cv_upload>
+#block(breakable: false)[
+  ===== Sơ đồ tuần tự Rà soát pháp lý mô tả công việc bằng AI
+  #figure(
+    image("../images/diagrams/sequence/recruiter-jd-legal-scan.png", width: 100%),
+    caption: [Biểu đồ tuần tự Rà soát pháp lý mô tả công việc bằng AI],
+  )<recruiter_jd_legal_scan>
+]
 
 ==== Sơ đồ hoạt động
+#block(breakable: false)[
+  ===== Quy trình tuyển dụng
+
+  Sơ đồ minh họa quy trình đối với một tin tuyển dụng mới và một hồ sơ ứng tuyển, từ lúc nhân viên tuyển dụng gửi bản nháp để kiểm duyệt đến khi ghi nhận kết quả xét tuyển. @recruiter_job_publishing mô tả chi tiết thao tác gửi tin để kiểm duyệt, còn @can_application_submit mô tả thao tác nộp hồ sơ.
+
+  #figure(
+    image("../images/diagrams/activity/recruitment-workflow.png", width: 100%, height: 19.5cm, fit: "contain"),
+    caption: [Biểu đồ hoạt động Quy trình tuyển dụng],
+  )<recruitment_workflow>
+]
+
 ==== Sơ đồ trạng thái máy
 #block(breakable: false)[
   ===== Vòng đời hồ sơ ứng tuyển
