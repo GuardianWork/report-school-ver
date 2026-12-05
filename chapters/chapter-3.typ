@@ -1164,9 +1164,100 @@ Hệ thống chỉ theo dõi tiến trình và kết quả; việc hẹn phỏng
 === Thiết kế kiến trúc hệ thống
 === Thiết kế cơ sở dữ liệu
 ==== Mô hình thực thể liên kết ERD
+#figure(
+  image("../images/diagrams/erd/erd.png", width: 100%),
+   caption: [
+  Mô hình ERD
+  ],
+)
 ==== Mô hình dữ liệu quan hệ
+#figure(
+  image("../images/diagrams/erd/user-employer_profile.png", width: 100%),
+   caption: [
+  Mô hình quan hệ User - Employer Profile
+  ],
+)
+#figure(
+  image("../images/diagrams/erd/user-company_membership.png", width: 100%),
+  caption: [Mô hình quan hệ User - Company Membership],
+)
+
+#figure(
+  image("../images/diagrams/erd/user-candidate_profile.png", width: 100%),
+  caption: [Mô hình quan hệ User - Candidate Profile],
+)
+
+#figure(
+  image("../images/diagrams/erd/candidate_profile-candidate_cv.png", width: 100%),
+  caption: [Mô hình quan hệ Candidate Profile - Candidate CV],
+)
+
+#figure(
+  image("../images/diagrams/erd/candidate_profile-application.png", width: 100%),
+  caption: [Mô hình quan hệ Candidate Profile - Application],
+)
+
+#figure(
+  image("../images/diagrams/erd/company-company_membership.png", width: 100%),
+  caption: [Mô hình quan hệ Company - Company Membership],
+)
+
+#figure(
+  image("../images/diagrams/erd/company-job_posting.png", width: 100%),
+  caption: [Mô hình quan hệ Company - Job Posting],
+)
+
+#figure(
+  image("../images/diagrams/erd/company-cv_access_grant.png", width: 100%),
+  caption: [Mô hình quan hệ Company - CV Access Grant],
+)
+
+#figure(
+  image("../images/diagrams/erd/company-company_verification.png", width: 100%),
+  caption: [Mô hình quan hệ Company - Company Verification],
+)
+
+#figure(
+  image("../images/diagrams/erd/company_membership-job_assignment.png", width: 100%),
+  caption: [Mô hình quan hệ Company Membership - Job Assignment],
+)
+
+#figure(
+  image("../images/diagrams/erd/job_posting-job_assignment.png", width: 100%),
+  caption: [Mô hình quan hệ Job Posting - Job Assignment],
+)
+
+#figure(
+  image("../images/diagrams/erd/job_posting-job_revision.png", width: 100%),
+  caption: [Mô hình quan hệ Job Posting - Job Revision],
+)
+
+#figure(
+  image("../images/diagrams/erd/job_posting-application.png", width: 100%),
+  caption: [Mô hình quan hệ Job Posting - Application],
+)
+
+#figure(
+  image("../images/diagrams/erd/application-cv_access_grant.png", width: 100%),
+  caption: [Mô hình quan hệ Application - CV Access Grant],
+)
+
+#figure(
+  image("../images/diagrams/erd/candidate_cv-cv_access_grant.png", width: 100%),
+  caption: [Mô hình quan hệ Candidate CV - CV Access Grant],
+)
+
 ==== Lược đồ cơ sở dữ liệu
-==== Từ điền dữ liệu
+#figure(
+  image("../images/diagrams/erd/database-schema.png", width: 100%, height: 215mm, fit: "contain"),
+  caption: [Lược đồ cơ sở dữ liệu GuardWork],
+)
+
+
+#pagebreak()
+==== Từ điển dữ liệu
+
+#include "../tables/chapter3/data-dictionary.typ"
 === Thiết kế cấu trúc phần mềm 
 
 === Thiết kế hành vi và tương tác
@@ -1174,7 +1265,7 @@ Hệ thống chỉ theo dõi tiến trình và kết quả; việc hẹn phỏng
 ===== Sơ đồ tuần tự cho use case "Phê duyệt hồ sơ xác minh công ty"
 #figure(
   image("../images/diagrams/sequence/admin-phe-duyet-cty.png", width: 100%),
-   caption: [ 
+   caption: [
     Biểu đồ tuần tự Phê duyệt hồ sơ xác minh công ty
   ],
 )<admin_phe_duyet_cty>
