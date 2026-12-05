@@ -1,0 +1,642 @@
+// Repository migration schema; not a live database dump.
+// Visualization only: defaults, CHECK constraints, partial indexes, functions and triggers are omitted.
+// JSONB payload references and polymorphic target_id fields are not drawn as foreign keys.
+Project GuardWork {
+  database_type: 'PostgreSQL'
+}
+
+Table users {
+  id bigint [pk, increment]
+  first_name varchar(100) [not null]
+  last_name varchar(100) [not null]
+  username varchar(50) [not null, unique]
+  email varchar(255) [not null, unique]
+  password varchar(255) [not null]
+  created_at timestamptz [not null]
+  updated_at timestamptz [not null]
+  role varchar(30) [not null]
+  status varchar(30) [not null]
+  email_verified boolean [not null]
+  phone_number varchar(20) [unique]
+  session_version bigint [not null]
+  self_service_state varchar(30) [not null]
+  prior_candidate_visibility boolean
+}
+
+Table companies {
+  id bigint [pk, increment]
+  name varchar(255) [not null]
+  tax_code varchar(50) [not null, unique]
+  registration_certificate_url text [not null]
+  verification_status varchar(30) [not null]
+  rejection_reason text
+  verified_by bigint
+  verified_at timestamptz
+  is_banned boolean [not null]
+  version bigint [not null]
+  created_at timestamptz [not null]
+  updated_at timestamptz [not null]
+  email varchar(255)
+  owner_user_id bigint
+  content jsonb [not null]
+}
+
+Table audit_logs {
+  id bigint [pk, increment]
+  admin_id bigint [not null]
+  action varchar(100) [not null]
+  target_type varchar(50) [not null]
+  target_id varchar(100) [not null]
+  old_payload jsonb
+  new_payload jsonb
+  reason text
+  ip_address varchar(45) [not null]
+  user_agent varchar(255)
+  created_at timestamptz [not null]
+}
+
+Table refresh_tokens {
+  id bigint [pk, increment]
+  user_id bigint [not null]
+  token_hash varchar(64) [not null, unique]
+  family_id varchar(36) [not null]
+  is_revoked boolean [not null]
+  expires_at timestamptz [not null]
+  created_at timestamptz [not null]
+  revoked_at timestamptz
+  user_agent varchar(255)
+  ip_address varchar(45) [not null]
+  portal varchar(6) [not null]
+}
+
+Table password_reset_tokens {
+  id bigint [pk, increment]
+  user_id bigint [not null]
+  token_hash varchar(64) [not null, unique]
+  is_consumed boolean [not null]
+  expires_at timestamptz [not null]
+  created_at timestamptz [not null]
+}
+
+Table company_memberships {
+  id bigint [pk, increment]
+  company_id bigint [not null]
+  user_id bigint [not null]
+  role varchar(30) [not null]
+  status varchar(30) [not null]
+  joined_at timestamptz [not null]
+  ended_at timestamptz
+  ended_by_user_id bigint
+  created_at timestamptz [not null]
+  indexes {
+    (id, company_id) [unique]
+  }
+}
+
+Table company_membership_audit_events {
+  id bigint [pk, increment]
+  actor_user_id bigint [not null]
+  subject_user_id bigint
+  company_id bigint [not null]
+  event_type varchar(100) [not null]
+  membership_id bigint
+  invitation_id bigint
+  review_case_reference varchar(255)
+  reason text
+  created_at timestamptz [not null]
+  reviewer_user_id bigint
+  evidence_type varchar(80)
+  review_decision varchar(30)
+  reviewed_at timestamptz
+  assignment_outcome varchar(30)
+}
+
+Table company_ownership_reviews {
+  case_reference varchar(255) [pk]
+  company_id bigint [not null]
+  applicant_user_id bigint [not null]
+  reviewer_user_id bigint [not null]
+  evidence_type varchar(80) [not null]
+  decision varchar(30) [not null]
+  company_version bigint [not null]
+  verification_status varchar(30) [not null]
+  company_banned boolean [not null]
+  company_updated_at timestamptz [not null]
+  reviewed_at timestamptz [not null]
+  evidence_valid_until timestamptz
+}
+
+Table company_invitations {
+  id bigint [pk, increment]
+  company_id bigint [not null]
+  recipient_email_normalized varchar(255) [not null]
+  role varchar(30) [not null]
+  invited_by_user_id bigint [not null]
+  status varchar(30) [not null]
+  secret_hash varchar(64) [not null, unique]
+  issued_at timestamptz [not null]
+  expires_at timestamptz [not null]
+  accepted_by_user_id bigint
+  decided_at timestamptz
+  created_at timestamptz [not null]
+  updated_at timestamptz [not null]
+  delivery_status varchar(30) [not null]
+  last_delivery_attempt_at timestamptz
+  accepted_membership_id bigint
+  decided_by_user_id bigint
+}
+
+Table notification_outbox {
+  event_id uuid [pk]
+  recipient_user_id bigint [not null]
+  event_type varchar(50) [not null]
+  created_at timestamptz [not null]
+  attempt_count integer [not null]
+  next_attempt_at timestamptz [not null]
+  delivered_at timestamptz
+  error_category varchar(50)
+  audience varchar(20) [not null]
+  payload jsonb [not null]
+}
+
+Table candidate_profiles {
+  id uuid [pk]
+  user_id bigint [not null, unique]
+  avatar_url varchar(512)
+  phone_number varchar(20)
+  skills jsonb [not null]
+  experience_summary text
+  education_summary text
+  is_public boolean [not null]
+  created_at timestamptz [not null]
+  updated_at timestamptz [not null]
+  experience jsonb [not null]
+  education jsonb [not null]
+}
+
+Table candidate_cvs {
+  id uuid [pk]
+  candidate_id uuid [not null]
+  file_name varchar(255) [not null]
+  file_size bigint [not null]
+  content_type varchar(100) [not null]
+  public_id varchar(255) [not null, unique]
+  is_default boolean [not null]
+  created_at timestamptz [not null]
+  updated_at timestamptz [not null]
+  deleted_at timestamptz
+  storage_deleted_at timestamptz
+}
+
+Table employer_registrations {
+  id uuid [pk]
+  continuation_hash varchar(64) [not null]
+  email varchar(255) [not null]
+  password_hash varchar(255) [not null]
+  full_name varchar(200) [not null]
+  gender varchar(30) [not null]
+  phone varchar(20) [not null]
+  company_name varchar(255) [not null]
+  work_address varchar(1000) [not null]
+  email_secret_hash varchar(64) [not null]
+  email_expires_at timestamptz [not null]
+  email_sent_at timestamptz [not null]
+  promoted_user_id bigint
+  created_at timestamptz [not null]
+  version bigint [not null]
+}
+
+Table employer_profiles {
+  user_id bigint [pk]
+  applicant boolean [not null]
+  full_name varchar(200) [not null]
+  gender varchar(30)
+  email_verified_at timestamptz
+  phone varchar(20)
+  phone_verified_at timestamptz
+  company_name varchar(255)
+  work_address varchar(1000)
+  email_secret_hash varchar(64)
+  email_expires_at timestamptz
+  email_sent_at timestamptz
+  phone_secret_hash varchar(64)
+  phone_expires_at timestamptz
+  phone_sent_at timestamptz
+  phone_failures integer [not null]
+  phone_delivered boolean [not null]
+  version bigint [not null]
+  email_challenge_email varchar(255)
+  email_verified_email varchar(255)
+}
+
+Table company_verification_documents {
+  id uuid [pk]
+  uploader_id bigint [not null]
+  filename varchar(255) [not null]
+  media_type varchar(100) [not null]
+  content_hash varchar(64) [not null]
+  content bytea [not null]
+  created_at timestamptz [not null]
+}
+
+Table company_verification_attempts {
+  id uuid [pk]
+  company_id bigint [not null]
+  submitter_id bigint [not null]
+  company_name varchar(255) [not null]
+  tax_code varchar(50) [not null]
+  work_address varchar(1000) [not null]
+  submitter_position varchar(200) [not null]
+  representation varchar(30) [not null]
+  declaration_text text [not null]
+  declaration_version varchar(30) [not null]
+  document_id uuid [not null]
+  submitted_at timestamptz [not null]
+  outcome varchar(30)
+  rejection_reason text
+  reviewer_id bigint
+  reviewed_at timestamptz
+  version bigint [not null]
+}
+
+Table company_decision_deliveries {
+  id uuid [pk]
+  recipient_email varchar(255) [not null]
+  company_name varchar(255) [not null]
+  outcome varchar(30) [not null]
+  rejection_reason text
+  attempts integer [not null]
+  next_attempt_at timestamptz [not null]
+  delivered_at timestamptz
+  version bigint [not null]
+}
+
+Table job_postings {
+  id bigint [pk, increment]
+  company_id bigint [not null]
+  creator_user_id bigint [not null]
+  status varchar(30) [not null]
+  owner_responsible boolean [not null]
+  published_revision_id bigint
+  approved_deadline timestamptz
+  version bigint [not null]
+  created_at timestamptz [not null]
+  updated_at timestamptz [not null]
+  closed_at timestamptz
+  expired_at timestamptz
+  staff_suspended boolean [not null]
+  indexes {
+    (id, company_id) [unique]
+  }
+}
+
+Table job_posting_revisions {
+  id bigint [pk, increment]
+  job_id bigint [not null]
+  revision_number integer [not null]
+  source_revision_id bigint
+  content jsonb [not null]
+  state varchar(30) [not null]
+  creator_user_id bigint [not null]
+  created_at timestamptz [not null]
+  submitter_user_id bigint
+  submitted_at timestamptz
+  reviewer_user_id bigint
+  decided_at timestamptz
+  rejection_reason text
+  withdrawer_user_id bigint
+  withdrawn_at timestamptz
+  version bigint [not null]
+  indexes {
+    (job_id, revision_number) [unique]
+    (id, job_id) [unique]
+  }
+}
+
+Table job_assignments {
+  id bigint [pk, increment]
+  job_id bigint [not null]
+  company_id bigint [not null]
+  membership_id bigint [not null]
+  membership_joined_at timestamptz [not null]
+  assigned_by_user_id bigint [not null]
+  assigned_at timestamptz [not null]
+  ended_at timestamptz
+  ended_by_user_id bigint
+  end_reason varchar(50)
+}
+
+Table job_audit_events {
+  id bigint [pk, increment]
+  company_id bigint [not null]
+  job_id bigint [not null]
+  revision_id bigint
+  membership_id bigint
+  actor_user_id bigint
+  event_type varchar(60) [not null]
+  created_at timestamptz [not null]
+  facts jsonb [not null]
+}
+
+Table user_email_verification {
+  user_id bigint [pk]
+  email varchar(255) [not null]
+  secret_hash varchar(64)
+  issued_at timestamptz [not null]
+  expires_at timestamptz [not null]
+  consumed_at timestamptz
+  failed_attempts integer [not null]
+}
+
+Table applications {
+  id uuid [pk]
+  candidate_id uuid [not null]
+  job_id bigint [not null]
+  company_id bigint [not null]
+  submitted_revision_id bigint [not null]
+  status varchar(30) [not null]
+  version bigint [not null]
+  applied_at timestamptz [not null]
+  updated_at timestamptz [not null]
+  status_changed_at timestamptz [not null]
+  indexes {
+    (candidate_id, job_id) [unique]
+  }
+}
+
+Table application_snapshots {
+  application_id uuid [pk]
+  full_name varchar(150) [not null]
+  email varchar(255) [not null]
+  phone_number varchar(10) [not null]
+  cover_letter varchar(1000)
+  job_title varchar(200) [not null]
+  company_name varchar(255) [not null]
+  source_cv_id uuid
+  cv_storage_key varchar(255) [not null]
+  cv_storage_provider varchar(30) [not null]
+  cv_file_name varchar(255) [not null]
+  cv_content_type varchar(100) [not null]
+  cv_file_size bigint [not null]
+  snapshot_schema_version integer [not null]
+  captured_at timestamptz [not null]
+  job_location varchar(1000)
+  work_mode varchar(30)
+  job_deadline timestamptz
+  cv_storage_mode varchar(20) [not null]
+  cv_purged_at timestamptz
+}
+
+Table account_bans {
+  id bigint [pk, increment]
+  user_id bigint
+  company_id bigint
+  reason varchar(2000) [not null]
+  started_at timestamptz [not null]
+  expires_at timestamptz
+  created_by bigint [not null]
+  ended_at timestamptz
+  ended_by bigint
+  end_reason varchar(2000)
+}
+
+Table account_action_proofs {
+  id bigint [pk, increment]
+  user_id bigint [not null]
+  purpose varchar(30) [not null]
+  email varchar(255) [not null]
+  secret_hash varchar(64)
+  issued_at timestamptz [not null]
+  expires_at timestamptz [not null]
+  failed_attempts integer [not null]
+  indexes {
+    (user_id, purpose) [unique]
+  }
+}
+
+Table account_deletion_requests {
+  id bigint [pk, increment]
+  user_id bigint [not null]
+  requested_at timestamptz [not null]
+  cancelled_at timestamptz
+}
+
+Table user_reports {
+  id bigint [pk, increment]
+  reporter_id bigint [not null]
+  target_type varchar(20) [not null]
+  target_id varchar(36) [not null]
+  complaint text [not null]
+  status varchar(20) [not null]
+  processing_outcome text
+  created_at timestamptz [not null]
+}
+
+Table user_report_evidence {
+  id uuid [pk]
+  report_id bigint [not null]
+  filename varchar(255) [not null]
+  content_type varchar(30) [not null]
+  size_bytes bigint [not null]
+  content_hash varchar(64) [not null]
+  content bytea
+  indexes {
+    (report_id, content_hash) [unique]
+  }
+}
+
+Table application_status_history {
+  id bigint [pk, increment]
+  application_id uuid [not null]
+  from_status varchar(30)
+  to_status varchar(30) [not null]
+  actor_user_id bigint
+  occurred_at timestamptz [not null]
+  rejection_reason varchar(40)
+  internal_explanation varchar(1000)
+  candidate_feedback varchar(1000)
+}
+
+Table notification_inbox {
+  id bigint [pk, increment]
+  source_event_id uuid [not null, unique]
+  recipient_user_id bigint [not null]
+  event_type varchar(50) [not null]
+  company_id bigint [not null]
+  company_name varchar(255) [not null]
+  created_at timestamptz [not null]
+  read_at timestamptz
+  job_id bigint
+  revision_id bigint
+  application_id uuid
+  candidate_feedback varchar(1000)
+  category varchar(50) [not null]
+  title varchar(200)
+  body text
+  action_href varchar(1024)
+  actor_user_id bigint
+  actor_name varchar(255)
+  audience varchar(20) [not null]
+}
+
+Table jd_scan_runs {
+  id bigint [pk, increment]
+  company_id bigint [not null]
+  input_hash varchar(64) [not null]
+  input_content jsonb [not null]
+  analysis_text text [not null]
+  profile varchar(100) [not null]
+  legal_snapshot varchar(100) [not null]
+  mode varchar(10) [not null]
+  as_of_date date [not null]
+  status varchar(20) [not null]
+  report jsonb
+  attempt_count integer [not null]
+  available_at timestamptz [not null]
+  lease_token uuid
+  lease_until timestamptz
+  failure_code varchar(50)
+  created_at timestamptz [not null]
+  finished_at timestamptz
+  indexes {
+    (company_id, input_hash, profile, legal_snapshot, mode, as_of_date) [unique]
+    (id, company_id) [unique]
+  }
+}
+
+Table jd_revision_scans {
+  id bigint [pk, increment]
+  company_id bigint [not null]
+  job_id bigint [not null]
+  revision_id bigint [not null]
+  revision_version bigint [not null]
+  scan_run_id bigint [not null]
+  requested_by bigint [not null]
+  created_at timestamptz [not null]
+  indexes {
+    (revision_id, revision_version, scan_run_id) [unique]
+  }
+}
+
+Table jd_scan_attempts {
+  id bigint [pk, increment]
+  scan_run_id bigint [not null]
+  claim_token uuid [not null, unique]
+  attempt_number integer [not null]
+  started_at timestamptz [not null]
+  finished_at timestamptz
+  outcome varchar(30)
+  duration_ms bigint
+  indexes {
+    (scan_run_id, attempt_number) [unique]
+  }
+}
+
+Table candidate_cv_access_grants {
+  id uuid [pk]
+  application_id uuid [not null]
+  cv_id uuid
+  candidate_id uuid [not null]
+  company_id bigint [not null]
+  scope varchar(30) [not null]
+  storage_provider varchar(30) [not null]
+  storage_key varchar(255) [not null]
+  resource_type varchar(20) [not null]
+  file_name varchar(255) [not null]
+  content_type varchar(100) [not null]
+  file_size bigint [not null]
+  granted_at timestamptz [not null]
+  expires_at timestamptz
+  revoked_at timestamptz
+  revoked_reason varchar(30)
+  epoch integer [not null]
+  indexes {
+    (application_id, epoch) [unique]
+  }
+}
+
+Ref: companies.verified_by > users.id
+Ref: audit_logs.admin_id > users.id
+Ref: refresh_tokens.user_id > users.id [delete: cascade]
+Ref: password_reset_tokens.user_id > users.id [delete: cascade]
+Ref: companies.owner_user_id > users.id
+Ref: company_memberships.company_id > companies.id
+Ref: company_memberships.user_id > users.id
+Ref: company_memberships.ended_by_user_id > users.id
+Ref: company_membership_audit_events.actor_user_id > users.id
+Ref: company_membership_audit_events.subject_user_id > users.id
+Ref: company_membership_audit_events.company_id > companies.id
+Ref: company_membership_audit_events.membership_id > company_memberships.id
+Ref: company_ownership_reviews.company_id > companies.id
+Ref: company_ownership_reviews.applicant_user_id > users.id
+Ref: company_ownership_reviews.reviewer_user_id > users.id
+Ref: company_membership_audit_events.reviewer_user_id > users.id
+Ref: company_invitations.company_id > companies.id
+Ref: company_invitations.invited_by_user_id > users.id
+Ref: company_invitations.accepted_by_user_id > users.id
+Ref: company_membership_audit_events.invitation_id > company_invitations.id
+Ref: company_invitations.accepted_membership_id > company_memberships.id
+Ref: company_invitations.decided_by_user_id > users.id
+Ref: notification_outbox.recipient_user_id > users.id
+Ref: notification_outbox.event_id - notification_inbox.source_event_id
+Ref: notification_inbox.recipient_user_id > users.id
+Ref: notification_inbox.company_id > companies.id
+Ref: users.id - candidate_profiles.user_id [delete: cascade]
+Ref: employer_registrations.promoted_user_id > users.id
+Ref: users.id - employer_profiles.user_id
+Ref: company_verification_documents.uploader_id > users.id
+Ref: company_verification_attempts.company_id > companies.id
+Ref: company_verification_attempts.submitter_id > users.id
+Ref: company_verification_attempts.document_id > company_verification_documents.id
+Ref: company_verification_attempts.reviewer_id > users.id
+Ref: company_verification_attempts.id - company_decision_deliveries.id
+Ref: job_postings.company_id > companies.id
+Ref: job_postings.creator_user_id > users.id
+Ref: job_posting_revisions.job_id > job_postings.id
+Ref: job_posting_revisions.creator_user_id > users.id
+Ref: job_posting_revisions.submitter_user_id > users.id
+Ref: job_posting_revisions.reviewer_user_id > users.id
+Ref: job_posting_revisions.withdrawer_user_id > users.id
+Ref: job_posting_revisions.(source_revision_id, job_id) > job_posting_revisions.(id, job_id)
+Ref: job_postings.(published_revision_id, id) > job_posting_revisions.(id, job_id)
+Ref: job_assignments.company_id > companies.id
+Ref: job_assignments.membership_id > company_memberships.id
+Ref: job_assignments.assigned_by_user_id > users.id
+Ref: job_assignments.ended_by_user_id > users.id
+Ref: job_assignments.(job_id, company_id) > job_postings.(id, company_id)
+Ref: job_audit_events.company_id > companies.id
+Ref: job_audit_events.membership_id > company_memberships.id
+Ref: job_audit_events.actor_user_id > users.id
+Ref: job_audit_events.(job_id, company_id) > job_postings.(id, company_id)
+Ref: job_audit_events.(revision_id, job_id) > job_posting_revisions.(id, job_id)
+Ref: notification_inbox.job_id > job_postings.id
+Ref: notification_inbox.(revision_id, job_id) > job_posting_revisions.(id, job_id)
+Ref: job_assignments.(membership_id, company_id) > company_memberships.(id, company_id)
+Ref: notification_inbox.(job_id, company_id) > job_postings.(id, company_id)
+Ref: users.id - user_email_verification.user_id
+Ref: candidate_cvs.candidate_id > candidate_profiles.id [delete: cascade]
+Ref: applications.candidate_id > candidate_profiles.id
+Ref: applications.(job_id, company_id) > job_postings.(id, company_id)
+Ref: applications.(submitted_revision_id, job_id) > job_posting_revisions.(id, job_id)
+Ref: applications.id - application_snapshots.application_id
+Ref: account_bans.user_id > users.id
+Ref: account_bans.company_id > companies.id
+Ref: account_bans.created_by > users.id
+Ref: account_bans.ended_by > users.id
+Ref: account_action_proofs.user_id > users.id
+Ref: account_deletion_requests.user_id > users.id
+Ref: user_reports.reporter_id > users.id
+Ref: user_report_evidence.report_id > user_reports.id
+Ref: application_status_history.application_id > applications.id
+Ref: application_status_history.actor_user_id > users.id
+Ref: notification_inbox.application_id > applications.id
+Ref: jd_scan_runs.company_id > companies.id
+Ref: jd_revision_scans.requested_by > users.id
+Ref: jd_revision_scans.(job_id, company_id) > job_postings.(id, company_id)
+Ref: jd_revision_scans.(revision_id, job_id) > job_posting_revisions.(id, job_id)
+Ref: jd_revision_scans.(scan_run_id, company_id) > jd_scan_runs.(id, company_id)
+Ref: jd_scan_attempts.scan_run_id > jd_scan_runs.id
+Ref: candidate_cv_access_grants.application_id > applications.id
+Ref: candidate_cv_access_grants.cv_id > candidate_cvs.id
+Ref: candidate_cv_access_grants.candidate_id > candidate_profiles.id
+Ref: candidate_cv_access_grants.company_id > companies.id
