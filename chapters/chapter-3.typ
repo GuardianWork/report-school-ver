@@ -1260,6 +1260,15 @@ Hệ thống chỉ theo dõi tiến trình và kết quả; việc hẹn phỏng
 #include "../tables/chapter3/data-dictionary.typ"
 === Thiết kế cấu trúc phần mềm 
 
+==== Sơ đồ lớp
+
+#figure(
+  image("../images/diagrams/class-diagram.png", width: 100%),
+  caption: [
+      Sơ đồ biểu diễn các lớp chức năng chính trong hệ thống     
+  ]
+)
+
 === Thiết kế hành vi và tương tác
 ==== Sơ đồ tuần tự
 ===== Sơ đồ tuần tự cho use case "Phê duyệt hồ sơ xác minh công ty"
