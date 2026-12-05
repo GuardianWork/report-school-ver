@@ -1312,3 +1312,15 @@ Hệ thống chỉ theo dõi tiến trình và kết quả; việc hẹn phỏng
 
 ==== Sơ đồ hoạt động
 ==== Sơ đồ trạng thái máy
+#block(breakable: false)[
+  ===== Vòng đời hồ sơ ứng tuyển
+
+  Hồ sơ bắt đầu ở trạng thái Đã nộp. Nhân viên tuyển dụng có quyền xử lý có thể chuyển hồ sơ từ Đang xem xét, Tiềm năng hoặc Phỏng vấn sang Đã tuyển sau khi xác nhận ứng viên đã đồng ý gia nhập công ty.
+
+  Sau thời hạn không đổi trạng thái, mặc định là 30 ngày, hệ thống chuyển hồ sơ đang xử lý sang Ngừng hoạt động. Nhân viên tuyển dụng có thể mở lại hồ sơ để đưa về Đang xem xét. Với mọi trạng thái thuộc khung Hồ sơ chưa kết thúc, nhân viên tuyển dụng có thể từ chối nếu có lý do hợp lệ và ứng viên có thể rút hồ sơ nếu đáp ứng điều kiện rút.
+
+  #figure(
+    image("../images/diagrams/state/application-lifecycle.png", width: 100%, height: 17cm, fit: "contain"),
+    caption: [Sơ đồ trạng thái vòng đời hồ sơ ứng tuyển],
+  )<application_lifecycle>
+]
