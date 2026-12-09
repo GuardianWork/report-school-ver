@@ -151,21 +151,8 @@ Cloudinary được dùng để lưu ảnh đại diện người dùng, hồ s�
 
 Việc dùng Cloudinary giúp giảm chi phí vận hành hạ tầng lưu trữ với các gói miễn phí có sẵn. Ngoài ra, hỗ trợ tạo liên kết truy cập có chữ ký (Signed URLs) và tự động đóng truy cập khi hết hạn, đảm bảo chỉ những người dùng có thẩm quyền đối với tài nguyên mới được phép truy cập, tăng tính bảo mật.
 
-=== Langchain
-LangChain là một framework phục vụ phát triển ứng dụng dựa trên mô hình ngôn ngữ lớn (LLM), cung cấp các thành phần để kết nối mô hình AI, quản lý prompt, truy xuất ngữ cảnh, gọi công cụ và xây dựng luồng hội thoại hoặc tác vụ tự động.
+== Kết luận
 
-\
-
-LangChain được sử dụng để xây dựng các tính năng AI bao gồm
-Trợ lý tư vấn pháp luật Lao động: tiếp nhận câu hỏi của người dùng, truy xuất nội dung pháp luật hoặc cơ sở kiến thức liên quan, sau đó tạo câu trả lời có ngữ cảnh;
-Rà soát minh bạch tin tuyển dụng: phân tích nội dung tin đăng để phát hiện các biểu hiện thiếu rõ ràng, có thể gây hiểu lầm hoặc rủi ro cho ứng viên, ví dụ: thông tin lương mơ hồ, yêu cầu công việc không nhất quán hoặc thiếu điều kiện làm việc quan trọng.
-
-\
-
-LangChain giúp kết nối LLM với dữ liệu nghiệp vụ và quy trình của hệ thống một cách có cấu trúc. Thay vì chỉ gọi trực tiếp một mô hình AI, hệ thống có thể sử dụng LangChain để quản lý prompt, truy xuất tài liệu pháp lý, kiểm soát ngữ cảnh hội thoại và tích hợp kết quả AI vào nghiệp vụ backend.
-
-== Kết luận // thêm context cho mục 2.1
-// nptchiko - 15:50
-Tóm lại, các công nghệ được áp dụng trong đề tài được lựa chọn nhằm phục vụ trực tiếp cho mục tiêu xây dựng nền tảng kết nối việc làm tích hợp AI hỗ trợ rà soát pháp lý. Trong đó, Spring Boot đảm nhận tầng backend và REST API; Next.js xây dựng giao diện cho ứng viên, ban tuyển dụng và nhân viên pháp lý hệ thống; PostgreSQL quản lý dữ liệu nghiệp vụ và phân quyền; Cloudinary lưu trữ CV cùng tài nguyên đa phương tiện; LangChain triển khai phân hệ AI dựa trên RAG để phân tích tin tuyển dụng, cảnh báo rủi ro pháp lý và hỗ trợ tra cứu văn bản pháp luật lao động.
+Tóm lại, các công nghệ được áp dụng trong đề tài được lựa chọn nhằm phục vụ trực tiếp cho mục tiêu xây dựng nền tảng kết nối việc làm tích hợp AI hỗ trợ rà soát pháp lý. Trong đó, Spring Boot đảm nhận tầng backend và REST API; Next.js xây dựng giao diện cho ứng viên, ban tuyển dụng và nhân viên pháp lý hệ thống; PostgreSQL quản lý dữ liệu nghiệp vụ và phân quyền; Cloudinary lưu trữ CV cùng tài nguyên đa phương tiện.
 
 Sự kết hợp giữa các công nghệ trên cho phép hệ thống vừa đáp ứng các chức năng tuyển dụng cơ bản, vừa bổ sung lớp hỗ trợ pháp lý bằng AI. Đặc biệt, việc sử dụng RAG giúp câu trả lời và cảnh báo của hệ thống dựa trên kho văn bản pháp luật được cung cấp, phù hợp với định vị của đề tài là công cụ cảnh báo sớm và tra cứu tham khảo, không thay thế tư vấn pháp luật chuyên nghiệp. Trên cơ sở các công nghệ này, chương tiếp theo sẽ trình bày phân tích và thiết kế hệ thống theo yêu cầu nghiệp vụ của ba nhóm người dùng.

@@ -2,7 +2,7 @@
 
 #pagebreak(weak: true)  
 
-#frontheading[KÍ HIỆU CÁC CỤM TỪ VIẾT TẮT]
+#bodyheading[DANH MỤC CÁC KÝ HIỆU VÀ CHỮ VIẾT TẮT]
 
 #set par(first-line-indent: 0pt)
 #table(

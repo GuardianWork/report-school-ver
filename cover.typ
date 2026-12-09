@@ -38,9 +38,9 @@
   // rect(width: 3cm, height: 3cm, stroke: 0.5pt)[#align(center + horizon)[LOGO]]
 
   v(1cm)
-  text(size: 36pt, weight: "bold")[BÁO CÁO ĐỊNH KÌ 2]
+  text(size: 36pt, weight: "bold")[ĐỒ ÁN]
   v(0.3cm)
-  text(size: 36pt, weight: "bold")[ĐỒ ÁN TỐT NGHIỆP]
+  text(size: 36pt, weight: "bold")[TỐT NGHIỆP ĐẠI HỌC]
 
   v(1cm)
   text(size: 18pt, weight: "bold")[
@@ -72,6 +72,6 @@
 
   v(1fr)
   set align(center)
-  text(size: 13pt, weight: "bold")[TP. HCM, tháng 10/2026]
+  text(size: 13pt, weight: "bold")[TP. HCM, tháng 12/2026]
   v(0.5cm)
 }

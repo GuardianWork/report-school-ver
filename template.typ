@@ -27,7 +27,18 @@
     lang: "vi",
   )
   // Justified; line spacing ~1,1–1,2; spacing before/after đoạn ~3pt (tổng ~6pt)
-  set par(justify: true, leading: 0.65em, spacing: 6pt, first-line-indent: 0cm)
+  // Thụt đầu dòng 1 cm cho mọi đoạn văn (kể cả đoạn ngay sau đề mục), theo Mẫu 8/9.
+  set par(
+    justify: true,
+    leading: 0.65em,
+    spacing: 6pt,
+    first-line-indent: (amount: 1cm, all: true),
+  )
+  // Danh sách, bảng và chú thích hình/bảng không thụt đầu dòng (theo mẫu)
+  show list: set par(first-line-indent: 0pt)
+  show enum: set par(first-line-indent: 0pt)
+  show table: set par(first-line-indent: 0pt)
+  show figure.caption: set par(first-line-indent: 0pt)
 
   // ----- Heading: đánh số 1.1.1 -----
   set heading(numbering: "1.1.1")
@@ -76,10 +87,14 @@
     if it.element.func() != heading { return it }
     set text(weight: "bold")
     v(0.35em, weak: true)
+    // Chỉ in hoa phần tiêu đề, giữ nguyên số trang (i, ii, iii… ở phần đầu).
+    // inner() gồm: [tiêu đề], dấu chấm dẫn, số trang.
+    let parts = it.inner().children
+    let entry-body = upper(parts.at(0)) + parts.slice(1).join()
     if it.element.numbering != none {
-      it.indented([CHƯƠNG ] + it.prefix(), upper(it.inner()))
+      it.indented([CHƯƠNG ] + it.prefix(), entry-body)
     } else {
-      upper(it)
+      it.indented(it.prefix(), entry-body)
     }
   }
   // Cấp 2 (1.1, 1.2…) trong mục lục: in đậm
@@ -96,8 +111,8 @@
 //  Header & Footer cho phần thân báo cáo
 // ============================================================
 
-// Tên nhóm hiển thị ở footer (theo QĐ 922: "Nhóm_Tên nhóm", ví dụ Nhóm_A01)
-#let group-name = "Nhóm_C17"
+// Thông tin hiển thị bên trái footer (theo Mẫu 9: "Tên sinh viên, tên lớp")
+#let footer-left = "Huỳnh Minh Thịnh, Nguyễn Phước Tiến, Trương Thị Tường Vy – D22CQCNPM01-N"
 
 // Lấy tên phần hiện tại cho header: chương có số → "Chương N: tên";
 // phần cấp 1 không đánh số nhưng có trong mục lục (Kết luận, TLTK) → tên phần.
@@ -122,25 +137,25 @@
   }
 }
 
-// Header phần thân (theo QĐ 922): trái = "Báo cáo TTTN Đại học", phải = "Chương và tên chương"
+// Header phần thân (theo Mẫu 9): trái = "Đồ án tốt nghiệp Đại học", phải = "Chương và tên chương"
 #let body-header() = context {
   set text(size: 11pt, style: "italic")
   grid(
     columns: (1fr, 1fr),
-    align(left)[Báo cáo TN], align(right)[#_current-heading()],
+    align(left)[Đồ án tốt nghiệp Đại học], align(right)[#_current-heading()],
   )
   v(-0.5em)
   line(length: 100%, stroke: 0.5pt)
 }
 
-// Footer phần thân (theo QĐ 922): trái = "Nhóm_Tên nhóm", phải = số trang
+// Footer phần thân (theo Mẫu 9): trái = "Tên sinh viên, tên lớp", phải = số trang
 #let body-footer() = context {
   set text(size: 10pt, style: "italic")
   line(length: 100%, stroke: 0.5pt)
   v(0.2em)
   grid(
     columns: (1fr, auto),
-    align(left + horizon)[#group-name], align(right + horizon)[#counter(page).display("1")],
+    align(left + horizon)[#footer-left], align(right + horizon)[#counter(page).display("1")],
   )
 }
 
