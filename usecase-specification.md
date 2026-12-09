@@ -593,7 +593,7 @@ Toàn bộ 48 đặc tả use case trong phần “Đặc tả use case” của
         1. Tác nhân chọn tạo tin mới hoặc chỉnh sửa nội dung một tin được phép quản lý.
         2. Hệ thống mở bản nháp; khi sửa nội dung đã duyệt, hệ thống tạo phiên bản mới.
         3. Tác nhân nhập tiêu đề, mô tả, trách nhiệm, tiêu chí bắt buộc/ưu tiên, kinh nghiệm, loại việc, hình thức làm việc, địa điểm, quyền lợi, hạn ứng tuyển, số lượng tuyển và hướng dẫn ứng tuyển.
-        4. Tác nhân khai báo khoảng thu nhập, tiền tệ, kỳ trả lương hoặc chọn không công bố; có thể thêm tối đa mười câu hỏi sàng lọc phù hợp công việc.
+        4. Tác nhân khai báo khoảng thu nhập, tiền tệ và kỳ trả lương hoặc chọn không công bố.
         5. Tác nhân lưu bản nháp; nhân viên tuyển dụng tạo tin được tự động phân công phụ trách tin đó.
     - **Luồng thay thế:**
         - **5a.** Nội dung chưa đầy đủ; hệ thống vẫn cho lưu bản nháp, nhưng chưa cho gửi duyệt.
@@ -609,7 +609,7 @@ Toàn bộ 48 đặc tả use case trong phần “Đặc tả use case” của
 - **Luồng sự kiện:**
     - **Luồng chính:**
         1. Tác nhân chọn "Gửi duyệt" tại bản nháp.
-        2. Hệ thống kiểm tra nội dung bắt buộc, hạn trong tương lai, thu nhập hợp lệ và câu hỏi sàng lọc được phép.
+        2. Hệ thống kiểm tra các nội dung bắt buộc, hạn ứng tuyển và tính hợp lệ của thông tin thu nhập. Hạn ứng tuyển phải là một ngày trong tương lai.
         3. Hệ thống hiển thị bản xem trước như ứng viên sẽ thấy.
         4. Tác nhân xác nhận gửi; hệ thống khóa phiên bản và tạo yêu cầu kiểm duyệt.
         5. Khi Quản trị viên hệ thống duyệt phiên bản đầu tiên, tin được công khai; tác nhân nhận thông báo quyết định.
