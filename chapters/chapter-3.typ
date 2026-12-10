@@ -273,6 +273,15 @@ Toàn bộ đặc tả use case của hệ thống được trình bày tại #l
 #include "../tables/chapter3/data-dictionary.typ"
 === Thiết kế cấu trúc phần mềm 
 
+==== Sơ đồ lớp
+
+#figure(
+  image("../images/diagrams/class-diagram.png", width: 100%),
+  caption: [
+      Sơ đồ biểu diễn các lớp chức năng chính trong hệ thống     
+  ]
+)
+
 === Thiết kế hành vi và tương tác
 ==== Sơ đồ tuần tự
 #block(breakable: false)[
