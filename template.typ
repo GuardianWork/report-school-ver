@@ -40,8 +40,22 @@
   show table: set par(first-line-indent: 0pt)
   show figure.caption: set par(first-line-indent: 0pt)
 
-  // ----- Heading: đánh số 1.1.1 -----
-  set heading(numbering: "1.1.1")
+  // ----- Heading: đánh số 1 / 1.1 / 1.1.1 / 1.1.1.a (theo ví dụ trong mẫu) -----
+  // Ba cấp đầu dùng số; cấp 4 dùng chữ cái a, b, c…; cấp sâu hơn tiếp tục bằng số.
+  set heading(numbering: (..n) => {
+    let p = n.pos()
+    let parts = ()
+    for (i, v) in p.enumerate() {
+      if i < 3 {
+        parts.push(str(v))
+      } else if i == 3 {
+        parts.push(numbering("a", v))
+      } else {
+        parts.push(str(v))
+      }
+    }
+    parts.join(".")
+  })
 
   // Reset bộ đếm hình & bảng ở mỗi chương (heading cấp 1 có đánh số)
   show heading.where(level: 1): it => {
@@ -61,9 +75,10 @@
     ]
   }
 
-  // Heading cấp 2 & 3: in đậm, canh trái
+  // Heading cấp 2, 3, 4: in đậm, canh trái
   show heading.where(level: 2): set text(size: 13pt, weight: "bold")
-  show heading.where(level: 3): set text(size: 13pt, weight: "bold", style: "italic")
+  show heading.where(level: 3): set text(size: 13pt, weight: "bold")
+  show heading.where(level: 4): set text(size: 13pt, weight: "bold", style: "italic")
 
   // ----- Hình & bảng: đánh số theo chương "Hình 2.1" / "Bảng 3.1" -----
   set figure(numbering: (..n) => numbering("1.1", counter(heading).get().first(), ..n.pos()))
@@ -85,16 +100,21 @@
     }
     // Chỉ áp dụng cho mục lục các chương (heading), không áp cho danh mục hình/bảng
     if it.element.func() != heading { return it }
-    set text(weight: "bold")
-    v(0.35em, weak: true)
-    // Chỉ in hoa phần tiêu đề, giữ nguyên số trang (i, ii, iii… ở phần đầu).
-    // inner() gồm: [tiêu đề], dấu chấm dẫn, số trang.
-    let parts = it.inner().children
-    let entry-body = upper(parts.at(0)) + parts.slice(1).join()
-    if it.element.numbering != none {
-      it.indented([CHƯƠNG ] + it.prefix(), entry-body)
-    } else {
-      it.indented(it.prefix(), entry-body)
+    context {
+      // Các phần có số trang La Mã (i, ii, iii…) → in thường;
+      // từ MỞ ĐẦU trở đi (số trang Ả Rập) → in đậm. Mốc đánh dấu nằm ở main.typ.
+      let body-start-page = locate(<body-start>).page()
+      let is-body = it.element.location().page() >= body-start-page
+      // Chỉ in hoa phần tiêu đề, giữ nguyên số trang (i, ii, iii… ở phần đầu).
+      // inner() gồm: [tiêu đề], dấu chấm dẫn, số trang.
+      let parts = it.inner().children
+      let entry-body = upper(parts.at(0)) + parts.slice(1).join()
+      let entry = if it.element.numbering != none {
+        it.indented([CHƯƠNG ] + it.prefix(), entry-body)
+      } else {
+        it.indented(it.prefix(), entry-body)
+      }
+      if is-body { text(weight: "bold", entry) } else { entry }
     }
   }
   // Cấp 2 (1.1, 1.2…) trong mục lục: in đậm

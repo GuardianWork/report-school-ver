@@ -24,14 +24,24 @@
 
 #pagebreak(weak: true)
 #bodyheading[MỤC LỤC]
-#align(right)[Trang]
-#outline(title: none, indent: auto)
+// Theo Mẫu 5: mọi cấp mục lục đều thẳng hàng, thụt lề trái 1,27 cm; cỡ chữ 12;
+// giãn dòng đơn; số trang canh phải dưới cột "Trang".
+#block(
+  width: 100%,
+)[
+  #set text(size: 12pt)
+  #set par(leading: 0.85em, spacing: 0pt)
+  
+  #align(right)[Trang]
+  #outline(title: none, indent: 13pt)
+]
+
 
 
 #include "chapters/abbreviations.typ"
 
 #pagebreak(weak: true)
-#bodyheading[DANH MỤC CÁC BẢNG, SƠ ĐỒ]
+#bodyheading[DANH MỤC CÁC BẢNG]
 #align(right)[Trang]
 #outline(title: none, target: figure.where(kind: table))
 
@@ -48,6 +58,8 @@
 )
 #counter(page).update(1)
 
+// Mốc bắt đầu phần thân (số trang Ả Rập): mục lục in đậm từ đây trở đi.
+#metadata(false) <body-start>
 
 #include "chapters/introduction.typ"
 #include "chapters/work-plan.typ"
@@ -64,4 +76,4 @@
 #include "chapters/references.typ"
 
 
-#include "chapters/appendix.typ"
+//#include "chapters/appendix.typ"
