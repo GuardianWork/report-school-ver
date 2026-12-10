@@ -58,7 +58,7 @@
 // ---------------------------------------------------------------
 // Bảng 2: Nhóm thực hiện tự đánh giá
 // ---------------------------------------------------------------
-#pagebreak(weak: true)
+#v(0.6cm)
 #align(center)[#text(size: 14pt, weight: "bold")[NHÓM THỰC HIỆN TỰ ĐÁNH GIÁ]]
 #v(0.25cm)
 
@@ -73,14 +73,14 @@
     text(size: 12pt)[*TT*],
     text(size: 12pt)[*Sv thực hiện*],
     text(size: 12pt)[*Thái độ tham gia*],
-    text(size: 12pt)[*Mức hoàn thành công việc*],
+    text(size: 12pt)[*Mức hoàn thành CV*],
     text(size: 12pt)[*Kỹ năng giao tiếp*],
     text(size: 12pt)[*Kỹ năng hợp tác*],
     text(size: 12pt)[*Kỹ năng lãnh đạo*],
   ),
 
-  [1], [Huỳnh Minh Thịnh], [], [], [], [], [],
-  [2], [Nguyễn Phước Tiến], [], [], [], [], [],
-  [3], [Trương Thị Tường Vy], [], [], [], [], [],
+  [1], [Huỳnh Minh Thịnh], [5], [5], [4], [5], [4],
+  [2], [Nguyễn Phước Tiến], [5], [5], [5], [4], [4],
+  [3], [Trương Thị Tường Vy], [4], [4], [5], [5], [5],
 )
 #set text(size: 13pt)
