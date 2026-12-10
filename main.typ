@@ -76,4 +76,4 @@
 #include "chapters/references.typ"
 
 
-//#include "chapters/appendix.typ"
+#include "chapters/appendix.typ"
