@@ -1,35 +1,86 @@
 #import "../template.typ": *
 // @source ../main.typ
-
+//
+// ============================================================
+//  Bảng phân công nhiệm vụ nhóm (định dạng theo mẫu)
+//  - Tiêu đề 14 pt đậm, canh giữa.
+//  - Bảng 1: chữ 13 pt, ô tiêu đề đậm, tất cả ô canh giữa,
+//    độ rộng cột theo tỉ lệ mẫu 6,2 / 49,4 / 26,4 / 18,0.
+//  - Bảng 2: tiêu đề 14 pt, ô tiêu đề 12 pt đậm, dòng dữ liệu 14 pt,
+//    tỉ lệ cột 6,4 / 25,7 / 13,9 / 13,9 / 13,9 / 12,4 / 13,7.
+//  - Chỉ tính giai đoạn ĐỒ ÁN TỐT NGHIỆP: từ issue 15/09/2026.
+//  - Tuần 1 = 14–20/09/2026.
+// ============================================================
 
 #pagebreak(weak: true)
 
-#frontheading[KẾ HOẠCH THỰC HIỆN CÔNG VIỆC NHÓM]
+#bodyheading[PHÂN CÔNG NHIỆM VỤ NHÓM THỰC HIỆN]
 
-#set par(first-line-indent: 0pt)
-#{
-  // Tắt hẳn chế độ giãn chữ (justify) cho riêng bảng này
-  set par(justify: false)
+#set par(first-line-indent: 0pt, justify: false)
 
-  table(
-    columns: (auto, 3fr, 1.5fr, 1.2fr, 1.3fr),
-    inset: (x: 8pt, y: 7pt),
-    
-    // Căn giữa cho Tiêu đề (y == 0) và Cột TT (x == 0), các ô khác căn trái
-    align: (x, y) => if y == 0 or x == 0 { center + horizon } else { left + horizon },
-    
-    table.header([*TT*], [*Nội dung*], [*Người thực hiện*], [*Thời gian thực hiện*], [*Mức độ hoàn thiện*]),
-    
-    [1], [Khảo sát, phân tích yêu cầu hệ thống], [Cả nhóm], [Tuần 1–2], [100%], 
-    [2], [Phác thảo giao diện Website], [Nguyễn Phước Tiến], [Tuần 1–2], [100%], 
-    [3], [Khảo sát thực trạng, thiết kế schema, đưa dữ liệu vào Neo4J], [Trương Thị Tường Vy], [Tuần 1–2], [100%], 
-    [4], [Thu thập dữ liệu và gán nhãn], [Huỳnh Minh Thịnh], [Tuần 1–2], [100%], 
-    [5], [Chỉnh sửa lại schema Neo4J, dựng pipeline cơ bản, chạy kiểm thử], [Trương Thị Tường Vy], [Tuần 3–4], [100%], 
-    [6], [Lập trình, thiết kế giao diện sơ bộ cho nhà tuyển dụng và người tìm việc], [Nguyễn Phước Tiến], [Tuần 3–4], [100%],
-    [7], [Tập trung phát triển demo web kiểm toán tính minh bạch, bổ sung thử nghiệm Gemini/few-shot và chẩn đoán offset], [Huỳnh Minh Thịnh], [Tuần 3–4], [100%],
-    [8], [Triển khai luồng chatbot, thực hiện đánh giá độ chính xác của căn cứ pháp lý], [Trương Thị Tường Vy], [Tuần 5–6], [100%],
-    [9], [Áp dụng pipeline AI phân tích JD, chatbot vào hệ thống, thực hiện đánh giá hiệu năng của chatbot], [Nguyễn Phước Tiến], [Tuần 5–6], [100%],
-    [10], [Thực hiện đánh giá khả năng phát hiện và đánh dấu vi phạm pháp lý, tích hợp pipeline với Neo4J], [Huỳnh Minh Thịnh], [Tuần 5–6], [100%],
-    [11], [Thực hiện đánh giá công cụ gợi ý chính sửa cho nhà tuyển dụng], [Cả nhóm], [Tuần 5–6], [100%]
-  )
-}
+// ---------------------------------------------------------------
+// Bảng 1: Phân công nhiệm vụ
+// ---------------------------------------------------------------
+#set text(size: 13pt)
+#table(
+  columns: (0.62fr, 4.94fr, 2.64fr, 1.80fr),
+  inset: (x: 4pt, y: 3pt),
+  stroke: 0.5pt,
+  align: center + horizon,
+
+  table.header(
+    [*TT*],
+    [*Công việc/Nhiệm vụ*],
+    [*Sinh viên thực hiện*],
+    [*Thời gian hoàn thành*],
+  ),
+
+  [1], [Khung mẫu báo cáo, quy ước tài liệu và quy trình làm việc], [Trương Thị Tường Vy], [Tuần 1],
+  [2], [Bộ kỹ năng tác tử AI, phân tích vai trò nhà tuyển dụng], [Huỳnh Minh Thịnh], [Tuần 1],
+  [3], [Vai trò ứng viên, cổng ứng viên; tích hợp liên tục (CI)], [Nguyễn Phước Tiến], [Tuần 1–2],
+  [4], [Ca sử dụng, đặc tả, sơ đồ hệ thống; chốt phạm vi MVP], [Cả nhóm], [Tuần 3],
+  [5], [Luồng xác thực doanh nghiệp, biểu mẫu và màn hình xác thực], [Trương Thị Tường Vy], [Tuần 3–4],
+  [6], [Quy tắc lưu CV, hồ sơ, tải lên CV; di trú dữ liệu (Flyway), báo cáo cổng ứng viên], [Nguyễn Phước Tiến], [Tuần 3–5],
+  [7], [Mời/tham gia doanh nghiệp, thư mời; giao diện nhà tuyển dụng; đăng tin, phân công], [Huỳnh Minh Thịnh], [Tuần 4–6],
+  [8], [Ghi nhật ký, xác thực doanh nghiệp và tin tuyển dụng, dữ liệu mẫu], [Trương Thị Tường Vy], [Tuần 5–6],
+  [9], [Tìm kiếm, MVP, ứng tuyển, danh sách ứng tuyển; phân quyền, thông báo, triển khai], [Nguyễn Phước Tiến], [Tuần 6–8],
+  [10], [Giao diện đăng tin, tái cấu trúc đăng ký, tích hợp ứng tuyển; đăng nhập/đăng ký], [Huỳnh Minh Thịnh], [Tuần 7–8],
+  [11], [Tiếp nhận nhà tuyển dụng, quy trình AI, tài khoản/JD; nhật ký kiểm toán, cổng nhân viên], [Trương Thị Tường Vy], [Tuần 7–8],
+  [12], [Vòng đời ứng tuyển, định dạng đăng tin, xem trước CV, thông báo; sửa lỗi đăng nhập], [Huỳnh Minh Thịnh], [Tuần 9–11],
+  [13], [Tích hợp AI, luồng AI, tạm ẩn JD; khóa/xóa tài khoản, opentunnel, giao diện cổng nhân viên], [Trương Thị Tường Vy], [Tuần 9–11],
+  [14], [Đối khớp JD–CV, giao diện doanh nghiệp, checklist ca sử dụng, thành phần giao diện; đánh giá], [Nguyễn Phước Tiến], [Tuần 9–11],
+  [15], [Báo cáo cơ sở dữ liệu/ERD, quy trình AI, luồng AI, bài trình chiếu], [Trương Thị Tường Vy], [Tuần 12–13],
+  [16], [Triển khai, đóng gói; ca sử dụng ứng viên, kịch bản, video minh họa], [Nguyễn Phước Tiến], [Tuần 12–13],
+  [17], [Sơ đồ hỗ trợ, dữ liệu ứng dụng, rà soát báo cáo và câu hỏi sàng lọc], [Huỳnh Minh Thịnh], [Tuần 12–13],
+)
+#set text(size: 13pt)
+
+// ---------------------------------------------------------------
+// Bảng 2: Nhóm thực hiện tự đánh giá
+// ---------------------------------------------------------------
+#v(0.6cm)
+#align(center)[#text(size: 14pt, weight: "bold")[NHÓM THỰC HIỆN TỰ ĐÁNH GIÁ]]
+#v(0.25cm)
+
+#set text(size: 13pt)
+#table(
+  columns: (0.64fr, 2.75fr, 1.39fr, 1.39fr, 1.39fr, 1.24fr, 1.37fr),
+  inset: (x: 3pt, y: 3pt),
+  stroke: 0.5pt,
+  align: center + horizon,
+
+  table.header(
+    text(size: 12pt)[*TT*],
+    text(size: 12pt)[*Sv thực hiện*],
+    text(size: 12pt)[*Thái độ tham gia*],
+    text(size: 12pt)[*Mức hoàn thành CV*],
+    text(size: 12pt)[*Kỹ năng giao tiếp*],
+    text(size: 12pt)[*Kỹ năng hợp tác*],
+    text(size: 12pt)[*Kỹ năng lãnh đạo*],
+  ),
+
+  [1], [Huỳnh Minh Thịnh], [], [], [], [], [],
+  [2], [Nguyễn Phước Tiến], [], [], [], [], [],
+  [3], [Trương Thị Tường Vy], [], [], [], [], [],
+)
+#set text(size: 13pt)

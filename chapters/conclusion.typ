@@ -2,7 +2,7 @@
 // @source ../main.typ
 #pagebreak(weak: true)  
 
-#bodyheading[KẾT LUẬN VÀ KIẾN NGHỊ]
+#bodyheading[KẾT LUẬN, KIẾN NGHỊ]
 *1. Kết luận* 
 
 Đồ án đã xây dựng thành công một nguyên mẫu nghiên cứu ứng dụng trí tuệ nhân tạo để hỗ trợ nhận diện rủi ro pháp lý và tra cứu căn cứ pháp luật lao động ngay trên nền tảng kết nối việc làm. Điểm cần nhấn mạnh trước tiên là hệ thống không được đặt vào vai trò phán quyết hay thay thế tư vấn pháp luật chuyên nghiệp; trái lại, nó vận hành như một công cụ cảnh báo sớm mà mọi kết luận đều phải kèm căn cứ kiểm chứng được đối với bản mô tả công việc. Đối chiếu với các mục tiêu đã đề ra ở Chương 1, có thể thấy đề tài đã lần lượt đạt được những kết quả chính như sau.
