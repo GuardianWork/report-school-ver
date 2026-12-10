@@ -174,7 +174,6 @@ image("../images/diagrams/usecase/recruiter-moi-thanh-vien.png", width: 80%),
 Toàn bộ đặc tả use case của hệ thống được trình bày tại #link("https://github.com/GuardianWork/report-school-ver/blob/usecase-specification/usecase-specification.md")[mã nguồn] @guardworkUsecaseSpecification.
 
 == Thiết kế hệ thống 
-=== Thiết kế kiến trúc hệ thống
 === Thiết kế cơ sở dữ liệu
 ==== Mô hình thực thể liên kết ERD
 #figure(
