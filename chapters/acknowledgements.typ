@@ -4,6 +4,8 @@
 
 #bodyheading[LỜI CẢM ƠN]
 
+#set par(leading: 0.85em)
+
 Trước tiên, nhóm em xin gửi lời cảm ơn chân thành và sâu sắc đến Thầy Lê Hà Thanh – giảng viên Khoa Công nghệ Thông tin, người đã trực tiếp hướng dẫn,
 định hướng và hỗ trợ nhóm em trong suốt quá trình thực hiện đồ án tốt nghiệp.
 
@@ -12,9 +14,4 @@ Nhóm em xin chân thành cảm ơn!
 
 #v(1em)
 
-#align(right)[
-  TPHCM, ngày …… tháng …… năm …….
-  #v(1em)
-  *ĐẠI DIỆN NHÓM SINH VIÊN* \
-  _(Ký và ghi rõ họ tên)_
-]
+#group-signature()

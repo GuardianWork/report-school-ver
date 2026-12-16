@@ -189,6 +189,15 @@
   #heading(numbering: none, outlined: true)[#title]
 ]
 
+// Khối ký tên dùng chung cho Lời cảm ơn và Lời cam đoan.
+#let group-signature() = align(right, block(width: 68%, breakable: false)[
+  #set align(center)
+  #set par(first-line-indent: 0pt, justify: false, leading: 0.45em)
+  _TPHCM, ngày …… tháng …… năm ……._ \
+  *ĐẠI DIỆN NHÓM SINH VIÊN* \
+  _(Ký và ghi rõ họ tên)_
+])
+
 // ---- Tiện ích chèn hình (từ file ảnh thật) ----
 #let fig-image(path, caption, width: 80%) = figure(
   image(path, width: width),

@@ -1,77 +1,61 @@
-// @source ../main.typ
-// ============================================================
-//  Bìa báo cáo (trang đầu)
-// ============================================================
-
-// Lưu ý: bìa ngoài in trên GIẤY MÀU XANH NƯỚC BIỂN, không dùng bìa kiếng (theo QĐ 922).
+// Bìa ngoài và bìa đệm của báo cáo đồ án tốt nghiệp.
+// Bìa ngoài in trên giấy màu xanh nước biển, không dùng bìa kiếng.
 #let cover() = {
   set page(
-    margin: (top: 2cm, bottom: 2cm, left: 3cm, right: 2cm),
+    margin: (top: 2.6cm, bottom: 2.6cm, left: 3.5cm, right: 2.5cm),
     numbering: none,
-    // Tạo khung viền sát viền trang sau khi trừ đi khoảng lề (Trái: 3cm, Khác: 2cm)
-    background: place(
-      left,
-      dx: 3cm,
-      dy: 2cm,
-      rect(
-        width: 100% - 5cm,  // 100% chiều rộng giấy trừ lề trái (3cm) và lề phải (2cm)
-        height: 100% - 4cm, // 100% chiều cao giấy trừ lề trên (2cm) và lề dưới (2cm)
-        stroke: 0.75pt
-      )
-    )
+    background: pad(
+      left: 3cm,
+      right: 2cm,
+      top: 1.7cm,
+      bottom: 1.95cm,
+      rect(width: 100%, height: 100%, stroke: 0.6pt),
+    ),
   )
   set align(center)
-  set par(first-line-indent: 0pt, justify: false)
+  set par(first-line-indent: 0pt, justify: false, spacing: 0pt)
 
-  v(0.5cm)
   text(size: 14pt, weight: "bold")[BỘ KHOA HỌC VÀ CÔNG NGHỆ]
-  v(0.3cm)
+  v(0.2cm)
   text(size: 16pt, weight: "bold")[HỌC VIỆN CÔNG NGHỆ BƯU CHÍNH VIỄN THÔNG]
-  v(0.2cm)
-  text(size: 16pt, weight: "bold")[CƠ SỞ TẠI THÀNH PHỐ HỒ CHÍ MINH]
-  v(0.2cm)
-  line(length: 50%, stroke: (thickness: 1.5pt, dash: "dashed"))
+  v(0.65cm)
+  line(length: 5.8cm, stroke: (thickness: 1pt, dash: "dashed"))
 
-  v(1cm)
-  // Logo (đặt file vào images/logo.png nếu có)
-  image("images/logo_ptit.png", width: 3cm)
-  // rect(width: 3cm, height: 3cm, stroke: 0.5pt)[#align(center + horizon)[LOGO]]
+  v(0.75cm)
+  block(image("images/Logo PTIT.svg", width: 4.1cm))
 
-  v(1cm)
+  v(0.75cm)
   text(size: 36pt, weight: "bold")[ĐỒ ÁN]
-  v(0.3cm)
+  v(0.75cm)
   text(size: 36pt, weight: "bold")[TỐT NGHIỆP ĐẠI HỌC]
 
-  v(1cm)
-  text(size: 18pt, weight: "bold")[
-    Đề tài: "Ứng dụng Trí tuệ Nhân tạo hỗ trợ nhận diện rủi ro pháp lý và tra cứu căn cứ pháp luật lao động trên nền tảng kết nối việc làm."
+  v(2.85cm)
+  block[
+    #set text(size: 17pt, weight: "bold")
+    #set par(leading: 0.55em)
+    Đề tài: “Ứng dụng Trí tuệ Nhân tạo hỗ trợ nhận diện rủi ro pháp lý và tra cứu căn cứ pháp luật lao động trên nền tảng kết nối việc làm.”
   ]
 
-  v(1.5cm)
-  set align(left)
-  pad(left: 0.5cm)[
-    #set par(first-line-indent: 0pt)
+  v(2.85cm)
+  pad(left: 0.75cm)[
+    #set align(left)
     #grid(
-      columns: 3,
-      column-gutter: 0.55cm,
-      row-gutter: 0.7em,
-      text(weight: "bold")[Người hướng dẫn], [*: ThS. LÊ HÀ THANH*],[],
-      
-      text(weight: "bold")[Sinh viên 1], [*: HUỲNH MINH THỊNH*],[*MSSV: N22DCCN082*],
-      text(weight: "bold")[Lớp ],[*: D22CQCNPM01-N*],[],
-      
-      text(weight: "bold")[Sinh viên 2], [ *: NGUYỄN PHƯỚC TIẾN*],[*MSSV: N22DCCN085*],
-      
-      text(weight: "bold")[Lớp], [*: D22CQCNPM01-N*],[],
-      
-      text(weight: "bold")[Sinh Viên 3], [*: TRƯƠNG THỊ TƯỜNG VY*],[*MSSV: N22DCCN099*],
-      text(weight: "bold")[Lớp], [*: D22CQCNPM01-N*],[],
-      text(weight: "bold")[Ngành], [*: CÔNG NGHỆ THÔNG TIN*],
+      columns: (auto, auto, 1fr),
+      column-gutter: 0.3em,
+      row-gutter: 0.75em,
+      strong[Giáo viên hướng dẫn], strong[:], strong[THS. LÊ HÀ THANH],
+      strong[Nhóm sinh viên thực hiện], strong[:], strong[C17],
+    )
+    #v(0.35cm)
+    #grid(
+      columns: (1fr, 1.1fr),
+      row-gutter: 0.75em,
+      [Mã SV: N22DCCN082], [Họ và tên: HUỲNH MINH THỊNH],
+      [Mã SV: N22DCCN085], [Họ và tên: NGUYỄN PHƯỚC TIẾN],
+      [Mã SV: N22DCCN099], [Họ và tên: TRƯƠNG THỊ TƯỜNG VY],
     )
   ]
 
   v(1fr)
-  set align(center)
-  text(size: 13pt, weight: "bold")[TP. HCM, tháng 12/2026]
-  v(0.5cm)
+  text(size: 13pt, weight: "bold")[TP. HỒ CHÍ MINH, NĂM 2026]
 }

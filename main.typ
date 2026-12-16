@@ -5,7 +5,7 @@
 #show: report.with(title: "TỐT NGHIỆP ĐẠI HỌC")
 
 #cover() // Bìa
-// #cover() // Bìa đệm
+#cover() // Bìa đệm
 // #cover()
 // ============ 3. PHIẾU GIAO ĐỀ CƯƠNG TTTN (đã phê duyệt) ============
 // Các trang bìa + phiếu giao đề cương KHÔNG đánh số trang.
